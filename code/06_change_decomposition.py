@@ -92,10 +92,8 @@ CUTOFF = pd.Timestamp("2025-03-31")
 def find(key):
     """Resolve a PINNED release key to one workbook.
 
-    This used to take a filename hint and prefer any match containing "V2".
-    That rule silently switched the August 2026 endpoint when the second August
-    2026 file arrived on 26 August 2026. It now takes a key from _release.RELEASES and
-    resolves to one exact filename, or fails.
+    It takes a key from _release.RELEASES and resolves to one exact filename, or
+    fails.
     """
     return _release.resolve(key, DATA)
 
@@ -317,9 +315,7 @@ def main():
     # iteration order for strings varies between processes because string
     # hashing is randomised. The row CONTENT is identical run to run, but the
     # row ORDER is not, so the file's checksum changes while nothing about the
-    # data does. Found on 7 September 2026 by rerunning 04, 06 and 07 to emit
-    # provenance records: every summary output was byte-identical and these two
-    # CSVs were not. No reported figure was affected. It is fixed because a
+    # data does. So the rows are sorted, because a
     # checksum on a file whose bytes move for no reason is worthless as an audit
     # record, which is the whole point of the manifest.
     (pd.DataFrame(rows)

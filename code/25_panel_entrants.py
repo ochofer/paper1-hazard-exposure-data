@@ -20,7 +20,7 @@ A unit counts in (i) when any of the listed entities the March 2025 attribution 
 entrant in August 2026. The two entrants that carry most of (i) are named from the data, with their
 share of it.
 
-Expected before this script first ran, written 20 November 2026 from the committed tables
+Expected before this script first ran, from the committed tables
 (outputs/panel_exposure.csv and outputs/exposure_proxy_by_firm.csv): 36 entrants holding 36,157.5 MW in
 August 2026, the two largest Entergy Louisiana (11,121.4 MW, 27 units) and Union Electric (6,991.2 MW,
 42 units), 18,112.6 MW together, 50.1 per cent of the 36. Union Electric's 42 units and capacity are

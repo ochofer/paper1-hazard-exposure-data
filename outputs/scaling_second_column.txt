@@ -1,5 +1,5 @@
 TASK 1.5 SUPPLEMENT  SCALING: CAN A SECOND COLUMN BE BUILT INSIDE GEM?
-  design decision (d), 3 September 2026
+  design decision
   thresholds set in the header before this ran
 
   GEM's ownership tracker carries NO wind, solar, hydro, nuclear or

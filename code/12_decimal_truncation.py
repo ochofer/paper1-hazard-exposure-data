@@ -7,17 +7,8 @@ GEM truncated the ownership file to one decimal place between March 2025 and
 August 2026. A naive vintage diff reads every one of those truncations as an
 ownership change.
 
-The finding was originally computed as an ad-hoc snippet during task 1.3 and
-recorded as "74.9% of all value changes". That number could not be reproduced
-later: a like-for-like recomputation on 3 September 2026 returned 80.0% against
-the pinned V1 endpoint and 78.5% against V2, and neither matched 74.9%. The
-snippet's exact rule was never written down, so there is no way to tell whether
-the gap is the release, a dedup difference, or a different definition of
-"explained by rounding".
-
-An unreproducible number cannot go in a public note. This script replaces it.
-It is deliberately explicit about the two things the ad-hoc version left
-implicit: how duplicate edge keys are handled, and what "explained by rounding"
+A number whose rule is not written down cannot go in a public note. This script
+is deliberately explicit about two things: how duplicate edge keys are handled, and what "explained by rounding"
 means. It reports the answer under a strict and a broad reading so the
 sensitivity to that definition is visible rather than buried in a choice.
 

@@ -178,8 +178,6 @@ def main() -> int:
             second_ok = not (s_missing or s_diff)
 
     # A missing second copy is not a data problem, and must not be reported as one.
-    # The earlier version printed "re-download whatever is missing or mismatched" when
-    # nothing was missing and nothing mismatched, which is alarming and wrong.
     content_ok = not (missing or mismatched or unhashable)
     ok = content_ok and second_ok
     print()

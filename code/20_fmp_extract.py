@@ -2,7 +2,8 @@
 """
 20_fmp_extract.py -- bulk extraction from Financial Modeling Prep before cancellation.
 
-Implements section 3 of the extraction plan of 28 August 2026.
+Pulls every endpoint in the registry below for each symbol, writes each raw
+response to disk once, and records every call in an append-only ledger.
 
 Hard rules, each of which has cost this project something once:
   * Never overwrite an existing raw file. Skip it, or write beside it with a suffix.
@@ -75,9 +76,9 @@ WINDOW_TO   = None              # None = today
 # scope="per_fx"      -> one call and one file per currency pair
 # scope="once"        -> one call, one file
 #
-# ATTENTION: these paths and parameter names are FMP's REST API. They were NOT
-# verifiable through the MCP connector on 2 September 2026, because the connector
-# authenticates against a plan below Starter and refused chart, statements,
+# ATTENTION: these paths and parameter names are FMP's REST API. They are NOT
+# verifiable through the MCP connector, because the connector authenticates
+# against a plan below Starter and refuses chart, statements,
 # company/historical-market-cap, analyst, directory, search, indexes,
 # discountedCashFlow, earningsTranscript, ESG and form13F. Probe each one against
 # the real key with --probe before trusting the shape.
@@ -371,7 +372,7 @@ def main():
     # ----------------------------------------------------------------------
     # --probe: one call per endpoint, raw saved, shape printed, then stop.
     # The MCP wrapper renames parameters and reshapes output relative to the
-    # REST API, and the connector could not be used to check any of this, so
+    # REST API, and the connector cannot be used to check any of this, so
     # the registry above is UNVERIFIED. Run this before the loop, every time.
     # Probe output goes to its own directory so it can never block a real pull.
     # ----------------------------------------------------------------------

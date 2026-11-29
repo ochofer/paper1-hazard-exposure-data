@@ -39,8 +39,7 @@ CHOICES SET BEFORE ANYTHING RAN
 
 THE BLANK-SHARE PROBLEM, AND WHY THIS SCRIPT REPORTS TWO NUMBERS
 ------------------------------------------------------------------
-This was found by verification, not by design, and it is the most consequential
-thing in the script.
+It is the most consequential thing in the script.
 
     March 2025    18,807 ownership edges, 2,492 with a BLANK share  (13.3%)
     August 2026   25,206 ownership edges,     0 with a blank share  ( 0.0%)
@@ -51,15 +50,14 @@ share means is not a technicality: it applies to a large slice of the earlier
 vintage and to none of the later one, which means a careless choice creates
 apparent exposure growth out of nothing.
 
-The first version of this script did `fillna(0.0)`. That silently zeroed 2,492
-real edges in March 2025 and none in August 2026. It was caught because DTE
-Energy came out at 0 MW in March 2025 while GEM's own sheet listed it as the
-parent of 24 operating units. The edge DTE Energy -> DTE Electric exists in
-March 2025 with a blank share, and GEM's own Ownership Path renders it as
-"DTE Electric Co [unknown %]". Multiplying by zero deleted a real utility's
+Reading a blank as zero zeroes 2,492 real edges in March 2025 and none in August
+2026. DTE Energy, which GEM's own sheet lists as the parent of 24 operating units,
+then comes out at 0 MW in March 2025: the edge DTE Energy -> DTE Electric exists
+in March 2025 with a blank share, and GEM's own Ownership Path renders it as
+"DTE Electric Co [unknown %]". Multiplying by zero deletes a real utility's
 entire coal fleet.
 
-So the script now computes the measure under BOTH conventions and reports both:
+So the script computes the measure under BOTH conventions and reports both:
 
     zero      a blank share contributes nothing. Understates the earlier
               vintage. This is what a user doing the obvious thing gets, so it
@@ -140,10 +138,8 @@ DATA = os.path.join(HERE, "..", "Data", "GEM Data")
 OUT = os.path.join(HERE, "..", "outputs")
 os.makedirs(OUT, exist_ok=True)
 
-# PINNED 3 September 2026. This dict previously named the V2_External
-# file while scripts 00, 04, 06 and 07 were on V1, which is how task
-# 1.5 came to join a V1 cross-section to a V2 exposure measure. The
-# filenames now come from the single pin in _release.py.
+# PINNED 3 September 2026. The filenames come from the single pin in
+# _release.py.
 VINTAGES = {
     "March 2025":  _release.RELEASES["March 2025"],
     "August 2026": _release.RELEASES["August 2026"],
@@ -163,7 +159,7 @@ _PCT = re.compile(r"\[([0-9.]+)%\]")
 
 def col(df, candidates):
     """Resolve a column by name across schema versions. Never by position:
-    see the December 2025 column-shift bug recorded in 07_decay_curves.py."""
+    see the December 2025 column shift described in 07_decay_curves.py."""
     for c in candidates:
         if c in df.columns:
             return c

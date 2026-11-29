@@ -16,17 +16,16 @@ rows dropped for unknown share or capacity went from 29 in March 2025 to 1,116 i
 August 2026. So part of the measured instability could be the denominator's own
 coverage moving rather than anything about the firms.
 
-THE CHECK AS ORIGINALLY SPECIFIED COULD NOT BE RUN
---------------------------------------------------
-The design decision of 5 September asked for the scaled arm to be
-recomputed on firms with NO bioenergy in either vintage. That produces a
+WHY FIRMS WITHOUT BIOENERGY CANNOT BE THE CHECK
+-----------------------------------------------
+Recomputing the scaled arm on firms with NO bioenergy in either vintage gives a
 constant, not a comparison: with no bioenergy the share is fossil / (fossil + 0),
 which is exactly 1 by construction. Counted on the file: 457 of the 679 firms
 present in both vintages have no bioenergy in either and positive fossil capacity
 in both, and every one of them has a fossil share of exactly 1.000 on both sides,
 standard deviation zero. A Spearman on a constant is undefined, not reassuring.
 
-This was accepted on 7 September and two replacements were specified, both run here:
+Two checks are specified instead, both run here:
 
   (a) THE CHECK. Restrict to firms with bioenergy present in BOTH vintages, so
       the denominator exists on both sides and any movement in it is real rather
@@ -130,8 +129,7 @@ def main():
     panel = set(pd.read_csv(PANEL, dtype={"entity_id": str})["entity_id"])
 
     say("TASK 1.5 SUPPLEMENT  BIOENERGY CHECK, VARIANTS (a) AND (c)")
-    say("  design decision of 7 September 2026")
-    say("  the originally specified check could not be run; see the docstring")
+    say("  design decision")
     say(f"  cut set before the run: Spearman {CUT}")
     say()
 
@@ -196,7 +194,7 @@ def main():
     say()
     say("=" * 78)
     say("U2, THE 604 MATCHED FIRMS WORLDWIDE. Does the convention flip generalise?")
-    say("  Specified on 7 September, interpretation fixed")
+    say("  Specified, interpretation fixed")
     say("  BEFORE this ran: if U2 also straddles the 0.95 cut the flip is general;")
     say("  if U2 clears under both conventions the flip is a result about the listed")
     say("  US and European universe a portfolio manager would actually sort.")

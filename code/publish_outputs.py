@@ -38,17 +38,14 @@ REPORT = os.path.join(PROJ, "outputs", f"PUBLICATION_CLASSIFICATION_{date.today(
 
 # The numbered scripts and their helpers. README.md is DELIBERATELY EXCLUDED: the
 # one in this directory is the internal working note and the repository has its own,
-# written for strangers. Copying this one over that one is a mistake I made on
-# 8 September 2026 and reverted; the exclusion is here so it cannot happen twice.
+# written for strangers, and the exclusion keeps this one from being copied over it.
 SCRIPTS = re.compile(r"^(\d\d_.*\.py|_release\.py|classify_outputs\.py|"
                      r"promote_outputs\.py|publish_outputs\.py)$")
 
 
-# Credential shapes that must never reach a public repository. GitHub's scanner
-# found an AWS temporary access key id in a published file on 8 September 2026.
-# It was a third party's, inside a presigned URL in GEM's own source column, and
-# it had expired on issue, but it should never have been published and this scan
-# should have existed before the first push rather than after it.
+# Credential shapes that must never reach a public repository. GEM's own source
+# column carries presigned URLs holding a third party's AWS temporary access key
+# id, expired on issue but credential material all the same.
 SECRET_SHAPES = [
     (r"ASIA[A-Z0-9]{16}", "AWS temporary access key id"),
     (r"AKIA[A-Z0-9]{16}", "AWS access key id"),

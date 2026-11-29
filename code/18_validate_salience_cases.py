@@ -3,8 +3,8 @@ VALIDATE THE SALIENCE EVIDENCE FILE, AND COMPUTE THE LAGS FROM IT
 
 WHY THIS EXISTS
 ---------------
-The gate 5 register of 7 September found exactly one number in the note that is
-not traceable to any output file: the lag table, the six datable cases and the
+Without this script, exactly one number in the note is not traceable to an
+output file: the lag table, the six datable cases and the
 delay between each transaction and the first release carrying it.
 
 It cannot be computed. The transaction dates come from exchange filings, company
@@ -12,7 +12,7 @@ press releases and EDINET, read by hand. Presenting a hand-verified table as a
 script output would dress up human work as computation, which is a version of
 what the note criticises elsewhere.
 
-So the split, agreed on 7 September: the dates and sources are a CURATED INPUT,
+So the split: the dates and sources are a CURATED INPUT,
 `evidence/salience_lag_cases.csv`, checked into the repository as evidence. The
 arithmetic over them is computed here, and this script also refuses to let the
 evidence drift away from the verified sample.

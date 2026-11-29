@@ -3,7 +3,7 @@ TASK 1.5 SUPPLEMENT: DOES SCALING CHANGE THE RANKING, AND CAN IT BE DONE AT ALL?
 
 WHY THIS EXISTS
 ---------------
-The design decision of 3 September 2026 is that the note should report a
+The design decision is that the note should report a
 second exposure column beside raw attributable MW, and should treat the scaling
 choice itself as a finding measured the same way as the blank-share convention.
 The proposed second column was "fossil share of owned fleet, computed
@@ -128,7 +128,7 @@ def main():
     new_f = _release.RELEASES["August 2026"]
 
     say("TASK 1.5 SUPPLEMENT  SCALING: CAN A SECOND COLUMN BE BUILT INSIDE GEM?")
-    say("  design decision (d), 3 September 2026")
+    say("  design decision")
     say("  thresholds set in the header before this ran")
     say()
     say("  GEM's ownership tracker carries NO wind, solar, hydro, nuclear or")

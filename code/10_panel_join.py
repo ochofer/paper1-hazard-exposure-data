@@ -64,8 +64,7 @@ import os
 
 import pandas as pd
 
-# Provenance. Scripts 10, 11 and 05 were the last three with no RUN_PROVENANCE
-# record, found by the gate 5 register on 7 September 2026. See _release.py.
+# Provenance. See _release.py.
 import _overlap
 import _release
 

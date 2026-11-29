@@ -60,8 +60,7 @@ Writes: outputs/power_comparison.txt
 import os
 import math
 
-# Provenance. Scripts 10, 11 and 05 were the last three with no RUN_PROVENANCE
-# record, found by the gate 5 register on 7 September 2026. See _release.py.
+# Provenance. See _release.py.
 import _release
 
 
@@ -203,7 +202,7 @@ def main():
     # -----------------------------------------------------------------------
     # DOES A BIGGER CROSS-SECTION RESCUE DESIGN A?
     #
-    # A question raised on 21 August: would widening the sample from Europe plus the
+    # Would widening the sample from Europe plus the
     # United States to Ken French's full developed-market list help? It is
     # a fair question because more firms per month does reduce sd(gamma).
     #

@@ -1,7 +1,7 @@
 """
 HOW MANY RELEASES SHIP A SOURCE CITATION THAT EXPIRES ON ISSUE
 
-Written under the design decision of 8 September 2026, which admits the presigned-URL
+Written under the design decision that admits the presigned-URL
 finding into the note as one short subsection under six conditions. This script
 supplies the only two new numbers that decision allows: how many of the releases
 held here carry presigned source URLs, and the expiry those URLs declare.
@@ -46,9 +46,7 @@ OUT = os.path.join(HERE, "..", "outputs")
 # Shape only. Split literals so this file cannot trip the credential scan in
 # publish_outputs.py, which reads source as well as data.
 # Inside a workbook the query separators are XML-escaped, so "&" arrives as
-# "&amp;". The first version of this script missed every expiry for that reason
-# and reported "no expiry parameter found", which would have been a false
-# negative published as a fact.
+# "&amp;".
 _SEP = rb"(?:[?&]|&amp;)"
 SIGNED = re.compile(_SEP + rb"X-Amz-" + rb"Algorithm=")
 EXPIRES = re.compile(_SEP + rb"X-Amz-" + rb"Expires=(\d{1,7})")

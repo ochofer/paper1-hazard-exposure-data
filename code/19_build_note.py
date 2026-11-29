@@ -3,22 +3,18 @@ BUILD THE MEASUREMENT NOTE. Every figure extracted from an output file.
 
 WHY IT IS BUILT RATHER THAN WRITTEN
 -----------------------------------
-On 7 September 2026 I typed twelve entity identifiers into an evidence file from
-memory instead of reading them from the source. Not one was correct, and only a
-validator caught it. A note whose numbers are typed by hand has the same failure
-mode and no validator.
-
-So the prose here is written and the numbers are not. Every figure is pulled from
+A number typed by hand can be wrong with nothing to catch it. So the prose here
+is written and the numbers are not. Every figure is pulled from
 a named output file at build time by `P()`, which aborts if the pattern is absent
 or matches more than once. If an upstream script is rerun and a number moves, the
 note moves with it or the build fails. Nothing is transcribed.
 
-This also discharges shipping gate 5 of 6 September: every figure traceable
+This also discharges shipping gate 5: every figure traceable
 to an output file carrying its release filename and SHA-256. Appendix D is that
 register, generated from the same files.
 
-STRUCTURE, per decision B of 7 September
-----------------------------------------
+STRUCTURE
+---------
 Main text, two to four pages, executive summary first. A reader who stops at the
 end of the main text has every finding and every qualifier.
 Appendix A  the release ladder, the two files called August 2026, the truncation trap
@@ -167,8 +163,8 @@ F["p_sp_zero"], F["p_sp_imp"] = _sp
 F["p_ov_zero"], F["p_ov_imp"] = _ov
 F["u3g_zero"] = P("panel_join_summary.txt", r"2025   515\.1   2026   618\.2   \(\+([\d.]+)%\)")
 F["u3g_imp"] = P("panel_join_summary.txt", r"2025   553\.3   2026   618\.2   \(\+([\d.]+)%\)")
-# The firms with exposure in both releases, from script 10's block of
-# 19 November 2026, under each reading of a blank share.
+# The firms with exposure in both releases, from script 10's block, under
+# each reading of a blank share.
 F["both_units"] = P("panel_join_summary.txt", r"coal or gas units in both releases\s+(\d+)")
 F["one_only"] = P("panel_join_summary.txt", r"in one release only\s+(\d+)")
 F["entered"] = P("panel_join_summary.txt", r"entered between the two releases (\d+), left \d+")
@@ -221,10 +217,7 @@ F["turn_lo"], F["turn_hi"] = f"{_turn[0]:.0f}", f"{_turn[1]:.0f}"
 # returns
 # --- the four return figures, computed from the monthly series ---------------
 # None of them is read from vintage_return_spread.txt, a summary of the series rather than the
-# series itself. The copy of that summary supplied for the version 1.1 build was from
-# before the release was pinned on 3 September 2026, and its August 2026 rows did
-# not agree with the .csv; the summary beside the series does agree with it. The
-# .csv is the file of record, its checksum is unchanged since the first published
+# series itself. The .csv is the file of record, its checksum is unchanged since the first published
 # version, and every figure below is derived from it at build time.
 def _return_figures(fn="vintage_return_spread.csv", lag=6):
     p = os.path.join(OUT, fn)
@@ -332,7 +325,7 @@ F["trunc_v2"] = P("decimal_truncation.txt", r"STRICT: explained by 1dp rounding 
 F["dp_mar"] = P("decimal_truncation.txt", r"values needing 2\+ decimal places: 4,382 of 16,315 \(([\d.]+)%\)")
 F["decay"] = P("decay_curves.txt", r"one-month pairs, Nov-Dec excluded, n=8: build ([\d.]+% to [\d.]+%)")
 F["decay_corr"] = P("decay_curves.txt", r"correlation of build-out share with gap length: \+([\d.]+)")
-# The tests of 19 November 2026 on the eight pairs and on the twelve.
+# The tests on the eight pairs and on the twelve.
 F["spike_pct"] = P("decay_curves.txt", r"2025-11 to 2025-12: methodology ([\d.]+)% of change")
 F["decay_a"], F["decay_b"] = re.match(r"([\d.]+%) to ([\d.]+%)$", F["decay"]).groups()
 if not float(F["decay_a"][:-1]) > float(F["decay_b"][:-1]):
@@ -341,7 +334,7 @@ F["welch_p"] = P("decay_curves.txt", r"Welch t-test, first four pairs against la
 F["trend_p"] = P("decay_curves.txt", r"straight trend across the eight pairs: slope [+-][\d.]+ points a pair, t [-\d.]+, p ([\d.]+)")
 F["gap_n"] = P("decay_curves.txt", r"correlation of build-out share with gap length on (\d+) pairs: [+-][\d.]+, p [\d.]+")
 F["gap_p"] = P("decay_curves.txt", r"correlation of build-out share with gap length on \d+ pairs: [+-][\d.]+, p ([\d.]+)")
-# The ladder's rows of 19 November 2026: the rule's own figure, the figure
+# The ladder's rows: the rule's own figure, the figure
 # before the correction, and the readings with the unclear case counted as real.
 F["R_rule"] = P("release_ladder.txt", r"by the rule, strict V = [\d.]+\s+([\d.]+)% \w+")
 F["R_rule_v2"] = P("release_ladder.txt", r"by the rule, strict V = [\d.]+\s+[\d.]+% \w+\s+([\d.]+)% \w+")
@@ -358,7 +351,7 @@ F["R_upr_v1"], F["verdict_upr_v1"], F["R_upr_v2"], F["verdict_upr_v2"] = _upr
 _ne = P("release_ladder.txt", r"NO EVENT share, same interval\s+\d+/\d+ = ([\d.]+)\s+95% Wilson ([\d.]+) to ([\d.]+)")
 F["noev_pct"], F["noev_lo"], F["noev_hi"] = (f"{float(x) * 100:.0f}" for x in _ne)
 # The lags counted from the first release that could have carried each change,
-# from script 18's block of 19 November 2026.
+# from script 18's block.
 F["pre_n"] = P("salience_lag.txt", r"the (\d) cases with transactions before March 2025")
 _pf = P("salience_lag.txt", r"transactions before March 2025, (\w+ \d{4}) to (\w+ \d{4}):")
 F["pre_from"], F["pre_to"] = _pf
@@ -449,7 +442,7 @@ def withheld_rows():
         for fn, sc in WITHHELD)
 
 # --- the presigned-source-URL finding -------------------------------------
-# Admitted to the note on 8 September 2026 under six conditions. The two numbers
+# Admitted to the note under six conditions. The two numbers
 # the conditions allow come from 23_presigned_source_urls.py, which by construction
 # cannot emit a key, a token, a signature or a whole URL.
 F["presigned_n"] = P("presigned_source_urls.txt",

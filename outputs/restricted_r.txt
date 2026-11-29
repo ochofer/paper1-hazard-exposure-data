@@ -1,5 +1,5 @@
 TASK 1.1 SUPPLEMENT  RESTRICTED R, RESIDUALS OUT OF BOTH SIDES
-  design decision of 7 September 2026
+  design decision
   reported beside the published 36.0% with the same prominence, as set before the run
 
 NAME JOIN, from both releases

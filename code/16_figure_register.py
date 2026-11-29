@@ -316,9 +316,8 @@ def main():
         rows.append((section, claim, needle, fn, status,
                      DISPLAY.get(claim, " ".join(needle.split()))))
 
-    # Column widths are COMPUTED, never fixed. A fixed width silently truncated
-    # four labels on 8 September 2026 and spilled the remainder into the value
-    # column: the data resolved and the document lied. Nothing downstream should
+    # Column widths are COMPUTED, never fixed: a fixed width truncates long
+    # labels and spills the remainder into the value column. Nothing downstream should
     # parse this rendering either, which is why the CSV below exists.
     # The match is made against the raw string, which may carry the output file's
     # own column padding. What is DISPLAYED collapses that whitespace, so a

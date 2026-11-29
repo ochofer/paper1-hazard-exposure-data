@@ -2,8 +2,8 @@
 """
 21_fmp_verify.py -- the completeness report, which is the actual deliverable.
 
-Reads the extractor's append-only ledger and the raw files on disk and answers
-every question in section 4 of the extraction plan of 28 August 2026. It is a
+Reads the extractor's append-only ledger and the raw files on disk and reports
+what was pulled, what is missing and what the files on disk hold. It is a
 separate script from the extractor on purpose: success is not "the script
 finished".
 

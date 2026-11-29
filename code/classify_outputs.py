@@ -166,10 +166,9 @@ def declared_outputs(path):
 def written_files(path):
     """Filenames the script actually WRITES, read off the syntax tree.
 
-    A filename that merely appears in the source is a READ. The first version of
-    this script treated any literal as a write, which made every consumer an
-    owner: 16 and 19 read almost every output, so they claimed almost every
-    output, and 23 files came back UNKNOWN for no reason but that. Only these
+    A filename that merely appears in the source is a READ: 16 and 19 read almost
+    every output, and treating every literal as a write would make every consumer
+    an owner. Only these
     count as writes: an argument to `.to_csv`, and the path in `open(p, "w")`.
     """
     try:

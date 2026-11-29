@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-23_fmp_appendix.py -- the appendix to the extraction report, 8 September 2026.
+23_fmp_appendix.py -- four further counts on the extracted price data.
 
 Computes, entirely from the local verified copy and with no API access:
 

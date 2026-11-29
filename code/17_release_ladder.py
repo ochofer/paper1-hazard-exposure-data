@@ -3,12 +3,11 @@ BOTH RELEASES SIDE BY SIDE: THE V-REVISED R LADDER, COMPUTED NOT TRANSCRIBED
 
 WHY THIS EXISTS
 ---------------
-The design decision of 6 September requires a section reporting both August 2026 releases
+The design decision requires a section reporting both August 2026 releases
 side by side, with R and the reading at the upper bound of V's interval for each in the same table as the
-25% bar set in script 06's header. The gate 5 register of 7 September found that three of
-those numbers, R on V2 and the pair 25.2% and 24.3% at the upper bound, existed only in
-RELEASE_COMPARISON_outputs_2026-09-02.txt, a hand-assembled bundle rather than a
-script output, with no provenance record behind them. A headline of the section
+25% bar set in script 06's header. Three of those numbers, R on V2 and the pair 25.2% and
+24.3% at the upper bound, also stand in RELEASE_COMPARISON_outputs_2026-09-02.txt, a
+hand-assembled bundle rather than a script output, with no provenance record behind it. A headline of the section
 cannot rest on a file somebody typed.
 
 WHAT IT DOES

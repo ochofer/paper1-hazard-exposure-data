@@ -3,22 +3,14 @@ RELEASE PIN AND PROVENANCE. Shared by scripts 04, 06, 07, 08 and 09.
 
 WHY THIS EXISTS
 ---------------
-Until 2 September 2026 the scripts located a GEM workbook by matching a
-filename hint such as "August-2026" against whatever happened to be in
-Data/GEM Data/, then preferred any match containing "V2". That rule was
-correct when it was written: July 2025 and May 2026 each carry two files, and V2
-is the corrected file for those months.
+July 2025 and May 2026 each carry two files, and V2 is the corrected file for
+those months. On 26 August 2026 GEM sent a second August 2026 file,
+Global-Energy-Ownership-Tracker-August-2026-V2_External.xlsx, so a filename
+hint such as "August-2026" matches two files.
 
-On 26 August 2026 GEM sent a second August 2026 file,
-Global-Energy-Ownership-Tracker-August-2026-V2_External.xlsx. The hint
-"August-2026" then matched two files and silently resolved to the new one.
-Nothing failed. The pipeline simply split: scripts 00, 04, 06 and 07 had
-already run against V1, while 08 and 09 ran against V2, and 10 and 11 joined a
-V1 cross-section to a V2 exposure measure.
-
-The measured cost of that split: R is 36.0% on V1 and 35.4% on V2, and the reading of
-the 25% threshold at the upper bound of V's interval clears on one file and
-fails on the other. A resolution rule that depends on the contents of a directory is not a
+The two files give different answers: R is 36.0% on V1 and 35.4% on V2, and the
+reading of the 25% threshold at the upper bound of V's interval clears on one
+file and fails on the other. A resolution rule that depends on the contents of a directory is not a
 reproducible input, whatever the rule is.
 
 THE DECISION IT ENFORCES
@@ -132,12 +124,9 @@ def write_provenance(out_dir, script, inputs, extra=None):
         "inputs": {role: describe(p) for role, p in inputs.items()},
     }
     if extra:
-        # RESERVED KEYS. `extra` is caller-supplied and on 7 September 2026 a
-        # caller passed extra={"inputs": [...]} , which silently replaced the
-        # dict of release filenames and SHA-256 sums with a list of two
-        # unrelated filenames. The provenance record for script 15 was
-        # destroyed and nothing complained; it was found only because the gate
-        # 5 register tried to read the release out of it. A provenance writer
+        # RESERVED KEYS. `extra` is caller-supplied, and a caller passing
+        # extra={"inputs": [...]} would silently replace the dict of release
+        # filenames and SHA-256 sums. A provenance writer
         # that can be silently emptied by its own caller is worse than none,
         # because it looks like evidence.
         clash = sorted(set(extra) & {"script", "generated_utc", "release_pin", "inputs"})

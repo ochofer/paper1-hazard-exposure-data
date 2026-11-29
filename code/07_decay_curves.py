@@ -117,9 +117,7 @@ def load(path):
 
     # Access columns BY NAME, never by position. December 2025 inserts a
     # "Last Review Date" column at index 6, which shifts "Share Imputed?" from
-    # 6 to 7. An earlier version of this script read index 6 and silently
-    # classified 3,860 imputed values as new research. That failure mode is
-    # precisely what the note is about, so it would be careless to reproduce it.
+    # 6 to 7.
     subj = eo["Subject Entity ID"].astype(str).str.strip()
     party = eo["Interested Party ID"].astype(str).str.strip()
     share = eo["% Share of Ownership"].astype(str).str.strip()
@@ -228,10 +226,8 @@ def main():
     # -- pick one file per release month, preferring V2 where a month carries
     # two files, since V2 is the corrected version of that month.
     #
-    # As of 22 August 2026 there is exactly ONE file per release month except
-    # July 2025 and May 2026, which shipped V1 and V2. The three duplicate
-    # August 2026 files that previously sat here were reduced to one, keeping
-    # the copy carrying `newest_update` under GEM's canonical filename.
+    # There is exactly ONE file per release month except July 2025 and May
+    # 2026, which shipped V1 and V2.
     best = {}
     for f in glob.glob(os.path.join(DATA, "*.xlsx")):
         b = os.path.basename(f)
@@ -300,15 +296,12 @@ def main():
         # changes are classified as methodology. So the CLASSIFICATION RULE
         # changes in the middle of the series.
         #
-        # An earlier version of this script split the pairs at n // 2 to test
-        # the build-out trend. That split landed exactly on the flag boundary:
-        # all six early pairs flag-absent, all six late pairs flag-present.
-        # Build-out share was therefore mechanically lower in the second half
-        # whether or not a real trend existed, and the verdict could not be read
-        # as evidence for the prediction. Caught on 22 August, before the result
-        # was written up.
+        # A split of the pairs at n // 2 lands exactly on the flag boundary: all
+        # six early pairs flag-absent, all six late pairs flag-present, so
+        # build-out share would be mechanically lower in the second half whether
+        # or not a real trend existed.
         #
-        # The fix: compute every pair BOTH ways. The blind pass applies the
+        # So every pair is computed BOTH ways. The blind pass applies the
         # pre-December rule throughout, so the trend test is comparable across
         # the whole series. The aware pass is the richer view and is reported
         # separately. The headline trend comes from the blind series.
@@ -424,9 +417,7 @@ def main():
             say("  months may be too short a window, which is a limitation and")
             say("  not a contradiction.")
         # The pre-commitment was "flat OR rising", so a rise is a confirmation
-        # rather than a surprise. An earlier version of this check tested only
-        # for flatness and reported a rise as a failure, which was a bug in the
-        # test rather than in the prediction.
+        # rather than a surprise.
         delta = h2["restate_pct_blind"].mean() - h1["restate_pct_blind"].mean()
         if delta >= -5:
             say(f"  Restatement share is flat or rising ({delta:+.1f} points), "
@@ -458,7 +449,7 @@ def main():
             f"{df['build_pct_blind'].corr(df['months']):+.2f}")
         say("    Report whichever of these the note quotes, and say which it is.")
 
-        # The two halves and the trend are tested rather than described. The t distribution is evaluated
+        # The two halves and the trend are tested. The t distribution is evaluated
         # by the incomplete beta function written below, since scipy is not installed here.
         say()
         say("  WHAT THE EIGHT PAIRS DISTINGUISH")

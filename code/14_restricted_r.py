@@ -10,21 +10,20 @@ shareholder(s)" or "natural person(s)" whose value is 100 minus the named
 holders rather than an observed stake. A change in a residual carries no
 ownership information, so it arguably should not count as evidence of anything.
 
-An objection was recorded on 5 September:
+An objection was recorded:
 excluding residuals is not symmetric with the exclusions already inside R.
 Build-out, restatement and methodology partition apparent change by CAUSE,
 whereas a residual counterparty is a property of the COUNTERPARTY and appears in
 all three buckets. Taking residuals out of the numerator alone would compare a
 restricted numerator against an unrestricted denominator.
 
-The decision of 7 September: residuals come out of the numerator AND the
+The decision: residuals come out of the numerator AND the
 denominator, and the result is reported beside the published 36.0% with the same
 prominence whatever it shows. This script is that computation.
 
-WHY IT IS NOT DERIVABLE FROM THE NUMBER ALREADY REPORTED
---------------------------------------------------------
-The previously reported figure, 360 residual edges of 2,543 (14.2%), was
-measured on script 08's restatement frame only. That frame is the numerator's
+WHY SCRIPT 08'S FRAME IS NOT ENOUGH
+-----------------------------------
+Script 08's restatement frame holds 360 residual edges of 2,543 (14.2%). That frame is the numerator's
 larger half and says nothing about how many residual edges sit in the 8,135
 build-out and 2,039 methodology edges, which are in the denominator. Removing
 residuals from both sides needs them identified across all 12,717 changed edges.
@@ -99,7 +98,7 @@ def main():
     new_f = _release.resolve(NEW_KEY, DATA)
 
     say("TASK 1.1 SUPPLEMENT  RESTRICTED R, RESIDUALS OUT OF BOTH SIDES")
-    say("  design decision of 7 September 2026")
+    say("  design decision")
     say("  reported beside the published 36.0% with the same prominence, as set before the run")
     say()
     say("NAME JOIN, from both releases")
