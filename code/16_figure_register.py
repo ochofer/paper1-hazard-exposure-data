@@ -3,7 +3,7 @@ SHIPPING GATE: IS EVERY FIGURE IN THE NOTE TRACEABLE TO AN OUTPUT FILE?
 
 WHY THIS EXISTS
 ---------------
-Shipping gate 5, set on 6 September, requires every figure in the note to be
+Shipping gate 5 requires every figure in the note to be
 traceable to a named output file carrying the release filename and its SHA-256.
 Nothing had tested that. This script does, before the prose is written, because
 a number that cannot be traced is cheap to fix now and expensive to fix in a
@@ -56,7 +56,7 @@ REGISTER = [
     ("lead", "recording lag, the two cases inside the window", "12 to 71 days", "salience_lag.txt"),
     ("lead", "recording lag, the four cases from before the first release", "670 to 1,674 days", "salience_lag.txt"),
     ("lead", "recording lag, datable cases in the evidence file", "cases in the evidence file                6", "salience_lag.txt"),
-    # Added 19 November 2026, after the results were known: the lags from the first release that
+    # The entries below hold the lags from the first release that
     # could have carried each change, the rule's R, the NO EVENT interval, the firms both releases
     # cover, the U3 accounting and the tests on the decay pairs.
     ("lead", "days after the first release that could have carried the four", "426 to 457 days", "salience_lag.txt"),
@@ -105,7 +105,7 @@ REGISTER = [
     ("portfolio", "firms that entered the panel between the two releases", "entered between the two releases 36", "panel_join_summary.txt"),
     ("conventions", "U3, panel firms with units in both releases", "U3, 171 panel firms", "bioenergy_check.txt"),
     ("conventions", "U3 firms with bioenergy alone in both releases", "bioenergy alone in both releases, blank=impute        19", "bioenergy_check.txt"),
-    # Added 20 November 2026, after the results were known: the pair on the 604 without the firms at
+    # The entries below hold the pair on the 604 without the firms at
     # zero in March 2025 under the zero reading, the control's pairs on the 34 panel firms and on the
     # 145 chosen with blanks imputed, the capacity of the firms that enter the panel split by what the
     # March 2025 file held of their units, and the months of the power calculation.

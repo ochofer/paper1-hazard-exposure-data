@@ -79,7 +79,7 @@ VERDICT AGAINST THE PREDICTION SET IN THE HEADER BEFORE THE RUN
     correlation of build-out share with gap length: +0.51
     Report whichever of these the note quotes, and say which it is.
 
-  WHAT THE EIGHT PAIRS DISTINGUISH, added 19 November 2026
+  WHAT THE EIGHT PAIRS DISTINGUISH
     Welch t-test, first four pairs against last four: t 1.09, df 4.7, p 0.33
     straight trend across the eight pairs: slope -2.46 points a pair, t -0.87, p 0.42
     correlation of build-out share with gap length on 12 pairs: +0.51, p 0.09

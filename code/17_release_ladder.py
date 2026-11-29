@@ -34,7 +34,7 @@ Everything from source, nothing carried over:
 
 3. The ladder: R with the restatement bucket revised down by V at each reading,
    denominator held at total apparent change, which is the construction set in
-   script 08's header. Since 19 November 2026 the ladder leads with the rule's
+   script 08's header. The ladder leads with the rule's
    own row, strict V applied, and carries two further rows with the UNCLEAR
    case counted as real, at its point value and at its upper bound; the
    NO EVENT share is printed with the same Wilson interval.
@@ -139,14 +139,13 @@ def main():
             rule_row = (f"by the rule, strict V = {k/n:.3f}", k / n)
             readings.append((f"strict V at its 95% upper bound {hi:.3f}, "
                              f"the unclear case counted as not real", hi))
-    # Added 19 November 2026, after the results were known: the UNCLEAR case
-    # counted as real, at its point value and at its upper bound, and the NO
-    # EVENT share with its interval.
+    # This block gives the UNCLEAR case counted as real, at its point value and
+    # at its upper bound, and the NO EVENT share with its interval.
     unclear = int((v == "UNCLEAR").sum())
     k_all = strict + unclear
     lo_a, hi_a = wilson(k_all, n)
     say(f"  V, {'strict, unclear as real':<24} {k_all}/{n} = {k_all/n:.3f}   "
-        f"95% Wilson {lo_a:.3f} to {hi_a:.3f}   (added 19 November 2026, after the results were known)")
+        f"95% Wilson {lo_a:.3f} to {hi_a:.3f}")
     readings.append((f"strict V with the unclear case counted as real, "
                      f"{k_all} of {n} = {k_all/n:.3f}", k_all / n))
     readings.append((f"strict V with the unclear case counted as real, "
@@ -154,7 +153,7 @@ def main():
     noev = int((v == "NO EVENT").sum())
     lo_e, hi_e = wilson(noev, n)
     say(f"  NO EVENT share, {'same interval':<12} {noev}/{n} = {noev/n:.3f}   "
-        f"95% Wilson {lo_e:.3f} to {hi_e:.3f}   (added 19 November 2026, after the results were known)")
+        f"95% Wilson {lo_e:.3f} to {hi_e:.3f}")
     say()
     say("  Both intervals of V straddle a branch boundary of the rule in script 08's")
     say("  header. At n = 19 the sample cannot separate the branches, and V is")

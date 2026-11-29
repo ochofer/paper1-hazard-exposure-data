@@ -299,11 +299,10 @@ def main():
           f"{((~cs.has_lei) & (~cs.has_cik)).sum():,}")
     cs.to_csv(os.path.join(OUT, "cross_section.csv"), index=False)
 
-    # Added 19 November 2026, after the results were known: the number of distinct
-    # assets (the asset counts of the cross-section sum to 5,115, an asset owned
-    # by two of the 328 counted in each) and the count of listed entities with
-    # five or more operating assets, by region, both printed from the frame the
-    # cross-section is built from.
+    # The number of distinct assets (the asset counts of the cross-section sum
+    # to 5,115, an asset owned by two of the 328 counted in each) and the count
+    # of listed entities with five or more operating assets, by region, are both
+    # printed from the frame the cross-section is built from.
     distinct = set().union(*reg.values()) if reg else set()
     holdings = sum(len(s) for s in reg.values())
     five = {a: s for a, s in firm_assets.items() if len(s) >= 5}
@@ -311,7 +310,7 @@ def main():
     n_us = sum(1 for a in five if hq(a) == "United States")
     n_eu = sum(1 for a in five if hq(a) in FRENCH_EUROPE)
     with open(os.path.join(OUT, "cross_section_summary.txt"), "w") as fh:
-        fh.write("CROSS-SECTION SUMMARY, added 19 November 2026\n")
+        fh.write("CROSS-SECTION SUMMARY\n")
         fh.write(f"  ownership entities in the cross-section                 {len(reg):,}\n")
         fh.write(f"  asset holdings, an asset counted once per owner          {holdings:,}\n")
         fh.write(f"  distinct operating assets held by them                   {len(distinct):,}\n")

@@ -1,6 +1,6 @@
 """The three parts of an entrant's August 2026 capacity, on made-up units.
 
-Run from the repository root: python3 -m pytest tests. Added 20 November 2026.
+Run from the repository root: python3 -m pytest tests.
 """
 import importlib.util
 import os

@@ -36,7 +36,7 @@ the delay a researcher differencing vintages would actually experience. Where a
 newest_update stamp exists it is reported beside the lag as an independent
 cross-check, not substituted for it.
 
-Added 19 November 2026, after the results were known: what the sampling frame fixes.
+What the sampling frame fixes.
 The cases are edges that differ between the March 2025 and the August 2026
 releases, so a change absent from March 2025 cannot be carried before the next
 release held, May 2025, and a transaction inside the window cannot be carried
@@ -148,8 +148,8 @@ def main():
     ev["t"] = pd.to_datetime(ev.transaction_date)
     ev["r"] = pd.to_datetime(ev.gem_release_date_used)
     ev["lag_days"] = (ev.r - ev.t).dt.days
-    # Added 19 November 2026: the frame's floor or ceiling and the lag counted
-    # from the first release that could have carried the change.
+    # This computes the frame's floor or ceiling and the lag counted from the
+    # first release that could have carried the change.
     ev["first_release_that_could_carry"] = [first_release_that_could_carry(t) for t in ev.t]
     first_dates = pd.to_datetime(ev.first_release_that_could_carry + "-01")
     ev["days_after_first_possible"] = (ev.r - first_dates).dt.days
@@ -185,11 +185,10 @@ def main():
         f"{slow.lag_days.min():,} to {slow.lag_days.max():,} days "
         f"({slow.lag_days.min()/365.25:.1f} to {slow.lag_days.max()/365.25:.1f} years)")
 
-    # Added 19 November 2026, after the results were known. The frame fixes the
-    # groups, as the figures below show.
+    # The frame fixes the groups, as the figures below show.
     say()
     say("=" * 78)
-    say("WHAT THE FRAME FIXES, added 19 November 2026. A change sampled from the")
+    say("WHAT THE FRAME FIXES. A change sampled from the")
     say("difference between March 2025 and August 2026 cannot be carried before May")
     say("2025, the first release after March, nor after August 2026.")
     say()

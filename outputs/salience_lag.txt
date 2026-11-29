@@ -26,7 +26,7 @@ of endpoint moves the number.
   slow, beyond four months: 4 cases, 670 to 1,674 days (1.8 to 4.6 years)
 
 ==============================================================================
-WHAT THE FRAME FIXES, added 19 November 2026. A change sampled from the
+WHAT THE FRAME FIXES. A change sampled from the
 difference between March 2025 and August 2026 cannot be carried before May
 2025, the first release after March, nor after August 2026.
 

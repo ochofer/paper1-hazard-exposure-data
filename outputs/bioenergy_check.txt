@@ -26,7 +26,7 @@ WHY THE ORIGINAL SPECIFICATION WAS REPLACED, counted rather than argued
     fossil share, bioenergy in both, the 328 panel blank=impute  n=  34  Spearman 0.9980  top-quintile overlap 6 of 7 (85.7%), no tie at either cut
       like-for-like, RAW fossil MW, same firms                 n=  34  Spearman 0.9966  top-quintile overlap 7 of 7 (100.0%), no tie at either cut
 
-  chosen under the imputed reading instead, bioenergy above zero in both releases with blanks imputed: 145 firms (added 20 November 2026)
+  chosen under the imputed reading instead, bioenergy above zero in both releases with blanks imputed: 145 firms
     fossil share, bioenergy in both (imputed), worldwide blank=impute  n= 145  Spearman 0.9681  top-quintile overlap 29 of 29 (100.0%), no tie at either cut
       like-for-like, RAW fossil MW, same firms                 n= 145  Spearman 0.9784  top-quintile overlap 28 of 29 (96.6%), no tie at either cut
 
@@ -69,7 +69,7 @@ U2, THE 604 MATCHED FIRMS WORLDWIDE. Does the convention flip generalise?
     133 firms with bioenergy in both                  0.9747        0.9766
     the cut, set before the run                         0.95          0.95
 
-  U3, COUNTED, added 19 November 2026
+  U3, COUNTED
     panel firms with coal, gas or bioenergy units in both releases   171
     of which coal or gas capacity above zero in both, blank=zero    143
     of which coal or gas capacity above zero in both, blank=impute  152

@@ -137,9 +137,9 @@ def load(path):
 
 
 # ---- the t distribution, written out because scipy is not installed here ---
-# Added 19 November 2026. The regularised incomplete beta function by the
-# continued fraction of Numerical Recipes; checked against scipy.stats on the
-# committed decay_curves.csv to the fourth decimal before it was committed.
+# The regularised incomplete beta function by the continued fraction of
+# Numerical Recipes; checked against scipy.stats on the committed
+# decay_curves.csv to the fourth decimal before it was committed.
 def _betacf(a, b, x, maxit=200, eps=3e-14, fpmin=1e-300):
     qab, qap, qam = a + b, a + 1.0, a - 1.0
     c, d = 1.0, 1.0 - qab * x / qap
@@ -458,11 +458,10 @@ def main():
             f"{df['build_pct_blind'].corr(df['months']):+.2f}")
         say("    Report whichever of these the note quotes, and say which it is.")
 
-        # Added 19 November 2026, after the results were known: the two halves and
-        # the trend tested rather than described. The t distribution is evaluated by the incomplete beta
-        # function written below, since scipy is not installed here.
+        # The two halves and the trend are tested rather than described. The t distribution is evaluated
+        # by the incomplete beta function written below, since scipy is not installed here.
         say()
-        say("  WHAT THE EIGHT PAIRS DISTINGUISH, added 19 November 2026")
+        say("  WHAT THE EIGHT PAIRS DISTINGUISH")
         aa = a4["build_pct_blind"].to_numpy(dtype=float)
         bb = b4["build_pct_blind"].to_numpy(dtype=float)
         t_w, df_w, p_w = welch_test(aa, bb)

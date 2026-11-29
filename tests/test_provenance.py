@@ -1,6 +1,6 @@
 """Every hash a provenance record holds equals its file, for the files the repository holds.
 
-Run from the repository root: python3 -m pytest tests. Added 20 November 2026.
+Run from the repository root: python3 -m pytest tests.
 """
 import os
 import sys

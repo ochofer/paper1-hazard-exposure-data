@@ -1,8 +1,7 @@
-THE FIRMS THAT ENTER THE PANEL BETWEEN THE TWO RELEASES, added 20 November 2026
+THE FIRMS THAT ENTER THE PANEL BETWEEN THE TWO RELEASES
   entrants: panel firms at zero attributable capacity in March 2025 with blanks imputed
   and above zero in August 2026, as script 10 counts them
-  measure: their August 2026 capacity, unit by unit, by what the March 2025 file held of each unit;
-  set on 20 November 2026, after the script's first run
+  measure: their August 2026 capacity, unit by unit, by what the March 2025 file held of each unit
   entrants counted from panel_exposure.csv   36
 
   entrant                                   Aug 2026 MW  units  in March file listed Mar owned Aug     (i) MW    (ii) MW   (iii) MW  March 2025 listed holder

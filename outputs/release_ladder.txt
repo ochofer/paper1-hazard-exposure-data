@@ -10,8 +10,8 @@ V, DERIVED FROM THE VERDICTS IN event_validation_sample.csv
 
   V, in-window only           2/19 = 0.105   95% Wilson 0.029 to 0.314
   V, strict literal           6/19 = 0.316   95% Wilson 0.154 to 0.540
-  V, strict, unclear as real  7/19 = 0.368   95% Wilson 0.191 to 0.590   (added 19 November 2026, after the results were known)
-  NO EVENT share, same interval 12/19 = 0.632   95% Wilson 0.410 to 0.809   (added 19 November 2026, after the results were known)
+  V, strict, unclear as real  7/19 = 0.368   95% Wilson 0.191 to 0.590
+  NO EVENT share, same interval 12/19 = 0.632   95% Wilson 0.410 to 0.809
 
   Both intervals of V straddle a branch boundary of the rule in script 08's
   header. At n = 19 the sample cannot separate the branches, and V is

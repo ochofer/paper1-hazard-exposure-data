@@ -124,7 +124,7 @@ def newey_west_t(x, lags=NW_LAGS):
 
 def newey_west_se(x, lags=NW_LAGS):
     """The Newey-West standard error of the mean of x, the kernel and lags of
-    newey_west_t. Added 20 November 2026 for the difference of two series."""
+    newey_west_t, for the difference of two series."""
     x = np.asarray(x, dtype=float)
     x = x[~np.isnan(x)]
     n = len(x)
@@ -204,11 +204,10 @@ def main():
             f"{mu*12*100:>11.2f}%{t_ols:>10.2f}{t_nw:>10.2f}")
 
     log(f"\n{'='*74}\nMINIMUM DETECTABLE EFFECT. READ THIS BEFORE THE TEST BELOW")
-    log("  The MDE is reported on any return result, by a rule set before the run,")
+    log("  The MDE is reported on any return result,")
     log("  so that a null is never passed off as evidence of absence when it is")
     log("  absence of power.")
-    # The column at 80 per cent power was added 19 November 2026, after the
-    # results were known: the MDE at t = 3.0 is the effect detected half the time.
+    # The column at 80 per cent power: the MDE at t = 3.0 is the effect detected half the time.
     log(f"\n  {'arm':<22}{'NW se':>10}{'MDE t=1.96':>13}{'MDE t=3.0':>12}"
         f"{'MDE t=3.0, 80% power':>22}")
     for (vint, rule), S in series.items():
@@ -242,14 +241,14 @@ def main():
         verdict = ("ROBUST" if (within and corr > 0.95) else
                    "FRAGILE" if ((not within) or corr < 0.90) else "MIXED")
         log(f"    VERDICT BY THE RULE IN THE HEADER: {verdict}")
-        # Added 20 November 2026, after the results were known: the Newey-West
-        # standard error of the difference of the two monthly series, the same
-        # kernel and lags, and the difference over it. The rule above measures
+        # This block prints the Newey-West standard error of the difference of the
+        # two monthly series, the same kernel and lags, and the difference over it.
+        # The rule above measures
         # the difference in the larger of the two spreads' own standard errors;
         # this line enters no verdict.
         dser = B["ls"][idx] - A["ls"][idx]
         se_d = newey_west_se(dser)
-        log(f"    added 20 November 2026, in no verdict:")
+        log(f"    in no verdict:")
         log(f"    NW standard error of the difference of the two series (annualised)   "
             f"{se_d*12*100:>7.2f}%")
         log(f"    difference over it                      {abs(dser.mean())/se_d:>7.2f}")

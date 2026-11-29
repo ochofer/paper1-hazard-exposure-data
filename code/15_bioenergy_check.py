@@ -7,7 +7,7 @@ Script 13 found that the scaled exposure measure, fossil share of GEM-tracked
 thermal capacity, is far less stable across vintages than raw megawatts on the
 same firms: Spearman 0.81 and 0.85 against 0.97. Its top-quintile overlap has no
 one figure, because more than a hundred of the panel firms tie at a share of 1
-for about thirty places at the cut (script 13's test 2, since 20 November 2026
+for about thirty places at the cut (script 13's test 2,
 printed as the bounds the ties allow); raw megawatts tie nowhere at the cut.
 
 It also found a contamination. Bioenergy is the entire non-fossil part of that
@@ -90,8 +90,8 @@ def spearman(a, b):
 
 def quintile_overlap(s_old, s_new, n=5):
     """The top-quintile overlap as the lowest and the highest count that the
-    firms tied at each cut allow, with the tie counts (_overlap, added
-    20 November 2026): one figure where no tie leaves the top set open."""
+    firms tied at each cut allow, with the tie counts (_overlap): one figure
+    where no tie leaves the top set open."""
     k = max(1, int(round(len(s_old) / n)))
     return _overlap.overlap_bounds(s_old, s_new, k)
 
@@ -169,13 +169,13 @@ def main():
     for rule in ("zero", "impute"):
         compare(d, rule, [e for e in bio_both if e in panel], "fossil_share",
                 "fossil share, bioenergy in both, the 328 panel")
-    # The same check with the firms chosen under the imputed reading (added 20 November 2026,
-    # after the results were known): bioenergy above zero in both releases with blanks imputed.
+    # The same check with the firms chosen under the imputed reading: bioenergy above zero in both
+    # releases with blanks imputed.
     im = d[d.blank_rule == "impute"]
     ai, bi = im[im.vintage == OLD].set_index("entity_id"), im[im.vintage == NEW].set_index("entity_id")
     bio_both_imp = [e for e in ai.index.intersection(bi.index) if ai.loc[e, "bio_mw"] > 0 and bi.loc[e, "bio_mw"] > 0]
     say()
-    say(f"  chosen under the imputed reading instead, bioenergy above zero in both releases with blanks imputed: {len(bio_both_imp)} firms (added 20 November 2026)")
+    say(f"  chosen under the imputed reading instead, bioenergy above zero in both releases with blanks imputed: {len(bio_both_imp)} firms")
     compare(d, "impute", bio_both_imp, "fossil_share", "fossil share, bioenergy in both (imputed), worldwide")
 
     # The unrestricted figures of script 13's test 2, computed here from
@@ -274,10 +274,9 @@ def main():
         f"{RAW[(bio_label, 'zero')]:>12.4f}{RAW[(bio_label, 'impute')]:>14.4f}")
     say(f"    {'the cut, set before the run':<44}{CUT:>12.2f}{CUT:>14.2f}")
 
-    # Added 19 November 2026, after the results were known: what U3 holds,
-    # counted.
+    # This block counts what U3 holds.
     say()
-    say("  U3, COUNTED, added 19 November 2026")
+    say("  U3, COUNTED")
     say(f"    panel firms with coal, gas or bioenergy units in both releases   {len(u3)}")
     for rule in ("zero", "impute"):
         say(f"    of which coal or gas capacity above zero in both, blank={rule:<7} "

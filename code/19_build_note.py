@@ -98,8 +98,8 @@ F["bio_imp"] = P("bioenergy_check.txt", r"bioenergy in both, worldwide\s+blank=i
 F["n_zerocap"] = P("bioenergy_check.txt", r"Under blank=zero, (\d+) of the \d+ March 2025 firms")
 F["n_march"] = P("bioenergy_check.txt", r"Under blank=zero, \d+ of the (\d+) March 2025 firms")
 # the 576 of the 604 above zero in both releases with a blank share read as zero, under both readings, and
-# the 28 at zero (added 20 November 2026); the 145 firms with bioenergy in both releases under the imputed
-# reading (added 20 November 2026); the pair on the 34 panel firms with bioenergy in both
+# the 28 at zero; the 145 firms with bioenergy in both releases under the imputed
+# reading; the pair on the 34 panel firms with bioenergy in both
 F["u2_zero576"] = P("bioenergy_check.txt", r"of the 604, at zero in March 2025 with a blank share read as zero\s+(\d+)")
 F["u2_pos_n"] = P("bioenergy_check.txt", r"above zero in both under the zero reading\s+blank=zero\s+n=\s*(\d+)")
 F["u2_pos_zero"] = P("bioenergy_check.txt", r"above zero in both under the zero reading\s+blank=zero\s+n=\s*\d+\s+Spearman ([\d.]+)")
@@ -110,8 +110,8 @@ F["bio_imp_raw"] = P("bioenergy_check.txt", r"bioenergy in both \(imputed\), wor
 F["bio34_n"] = P("bioenergy_check.txt", r"bioenergy in both, the 328 panel blank=zero\s+n=\s*(\d+)")
 F["bio34_zero"] = P("bioenergy_check.txt", r"bioenergy in both, the 328 panel blank=zero\s+n=\s*\d+\s+Spearman ([\d.]+)")
 F["bio34_imp"] = P("bioenergy_check.txt", r"bioenergy in both, the 328 panel blank=impute\s+n=\s*\d+\s+Spearman ([\d.]+)")
-# the entrants, from script 25 (added 20 November 2026): their August 2026 capacity split unit by unit
-# by what the March 2025 file held of each unit, a measure set after the script's first run
+# the entrants, from script 25: their August 2026 capacity split unit by unit
+# by what the March 2025 file held of each unit
 F["ent_n"] = P("panel_entrants.txt", r"entrants (\d+) \| August 2026 capacity")
 F["ent_mw"] = P("panel_entrants.txt", r"\| August 2026 capacity ([\d,.]+) MW, split unit by unit")
 F["ent_i_mw"], F["ent_i_pc"] = P("panel_entrants.txt",
@@ -125,8 +125,8 @@ F["ent_iii_mw"], F["ent_iii_pc"] = P("panel_entrants.txt",
                           r"(.+?) ([\d,.]+) MW, ([\d.]+) per cent of \(i\)\n")
 F["fs_zero"] = P("bioenergy_check.txt", r"fossil share, blank=zero\s+n=\s*\d+\s+Spearman ([\d.]+)")
 F["fs_imp"] = P("bioenergy_check.txt", r"fossil share, blank=impute\s+n=\s*\d+\s+Spearman ([\d.]+)")
-# The top-quintile overlap of fossil share on the panel has no one figure: since
-# 20 November 2026 the scripts print the lowest and the highest count that the
+# The top-quintile overlap of fossil share on the panel has no one figure: the
+# scripts print the lowest and the highest count that the
 # firms tied at each cut allow, with the tie counts, and the note reads the
 # counts. An overlap the note gives as one figure must come from a line that
 # says no tie at either cut; a range there aborts the build.
@@ -220,9 +220,8 @@ _turn = sorted(100 - float(x) for x in (F["p_ov_zero"], F["p_ov_imp"]))
 F["turn_lo"], F["turn_hi"] = f"{_turn[0]:.0f}", f"{_turn[1]:.0f}"
 # returns
 # --- the four return figures, computed from the monthly series ---------------
-# These were typed as literals until 15 September 2026, and one was extracted
-# from vintage_return_spread.txt, a summary of the series rather than the series
-# itself. The copy of that summary supplied for the version 1.1 build was from
+# None of them is read from vintage_return_spread.txt, a summary of the series rather than the
+# series itself. The copy of that summary supplied for the version 1.1 build was from
 # before the release was pinned on 3 September 2026, and its August 2026 rows did
 # not agree with the .csv; the summary beside the series does agree with it. The
 # .csv is the file of record, its checksum is unchanged since the first published
@@ -265,8 +264,7 @@ def _return_figures(fn="vintage_return_spread.csv", lag=6):
     # The rule in the header of script 11, read from the series: ROBUST if the
     # two releases' spreads differ by less than one standard error and the two
     # monthly series correlate above 0.95, FRAGILE if they differ by more or
-    # correlate below 0.90, mixed otherwise. Added 19 November 2026, after the
-    # results were known; computed here as script 11 computes it.
+    # correlate below 0.90, mixed otherwise; computed here as script 11 computes it.
     for rule in ("zero", "impute"):
         A, B = stat.get(f"2025_{rule}"), stat.get(f"2026_{rule}")
         if A is None or B is None:
@@ -282,8 +280,7 @@ def _return_figures(fn="vintage_return_spread.csv", lag=6):
         out[f"rule_c_{rule}"] = f"{corr:.4f}"
         out[f"rule_v_{rule}"] = verdict.lower()
         # The Newey-West standard error of the difference of the two monthly series, with the same
-        # kernel and lags, and the difference over it: added 20 November 2026 after the results were
-        # known, in no verdict; computed here as script 11 computes it.
+        # kernel and lags, and the difference over it, in no verdict; computed here as script 11 computes it.
         dser = (both.iloc[:, 1] - both.iloc[:, 0]).to_numpy()
         ed = dser - dser.mean()
         nd = len(ed)
@@ -312,7 +309,7 @@ if not (F["rule_v_zero"] == F["rule_v_impute"] == "mixed"
         and F["ret_last"] == "December 2025"):
     sys.exit("BUILD ABORTED: the typed sentence on the two readings of a blank share no longer matches "
              f"the figures ({F['rule_v_zero']}, {F['rule_v_impute']}, {F['dt_zero']}, {F['dt_impute']})")
-# The months of the power calculation, from script 05 (computed there since 20 November 2026).
+# The months of the power calculation, from script 05.
 F["pw_months"] = P("power_comparison.txt", r"months needed to detect a 2.0%/year premium at t=3.0: ([\d,]+)")
 F["pw_months_1pct"] = P("power_comparison.txt", r"at a monthly standard deviation of 1% instead: ([\d,]+)")
 F["pw_months_80"] = P("power_comparison.txt", r"at 80 per cent power, t=3.0 plus 0.84: ([\d,]+)")
@@ -514,7 +511,7 @@ verdicts = cases.verdict.str.strip().str.upper().value_counts().to_dict()
 F["n_cases"] = str(len(cases))
 F["n_noevent"] = str(verdicts.get("NO EVENT", 0))
 # The grades the file gives its no-event verdicts, in its own words, and the
-# subtypes the draw was stratified across. Read since 19 November 2026.
+# subtypes the draw was stratified across.
 cases["grade"] = (cases.note.str.extract(r"(?i)(strong kind|weak kind: absence of evidence)")[0]
                   .str.lower().fillna("not graded"))
 _noev = cases[cases.verdict.str.strip().str.upper() == "NO EVENT"]

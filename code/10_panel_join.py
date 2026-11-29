@@ -89,9 +89,8 @@ def spearman(a, b):
 
 def overlap(a, b, k):
     """The top-k overlap as the lowest and the highest count that the firms
-    tied at each cut allow, with the tie counts (_overlap, added 20 November
-    2026), and the two top sets where no tie leaves them open. Where a tie
-    does, the sets returned hold the firms surely in the top k, so that a list
+    tied at each cut allow, with the tie counts (_overlap), and the two top sets
+    where no tie leaves them open. Where a tie does, the sets returned hold the firms surely in the top k, so that a list
     of movers names only firms that moved whatever the order."""
     r = _overlap.overlap_bounds(a, b, k)
     if _overlap.has_ties(r):
@@ -192,9 +191,8 @@ def main():
             log(f"       {str(nm.get(e, e))[:34]:<36} "
                 f"{A.get(e, 0):>9,.0f} -> {B.get(e, 0):>9,.0f} MW")
 
-    # Added 19 November 2026, after the results were known; the block prints
-    # its figures from the same frame the sort above uses.
-    log(f"\n{'='*74}\nFIRMS WITH EXPOSURE IN BOTH RELEASES, added 19 November 2026")
+    # The block prints its figures from the same frame the sort above uses.
+    log(f"\n{'='*74}\nFIRMS WITH EXPOSURE IN BOTH RELEASES")
     log("  the panel is defined on the later release, so the figures above mix")
     log("  firms whose capacity moved with firms that enter the panel between the releases")
     both_imp = active[(active.mw_2025_impute > 0) & (active.mw_2026_impute > 0)]

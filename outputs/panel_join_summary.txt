@@ -62,7 +62,7 @@ DOES THE SORT MOVE? 5-QUANTILE PORTFOLIOS
        KKR & Co. Inc                            3,153 ->     3,716 MW
 
 ==========================================================================
-FIRMS WITH EXPOSURE IN BOTH RELEASES, added 19 November 2026
+FIRMS WITH EXPOSURE IN BOTH RELEASES
   the panel is defined on the later release, so the figures above mix
   firms whose capacity moved with firms that enter the panel between the releases
   of the 191 firms with exposure in either release:

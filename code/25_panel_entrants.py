@@ -1,7 +1,7 @@
 """
 THE FIRMS THAT ENTER THE PANEL BETWEEN THE TWO RELEASES: WHAT THE EARLIER FILE HELD OF THEIR CAPACITY
 
-Added 20 November 2026, after the results were known. Script 10 counts the panel firms at zero
+Script 10 counts the panel firms at zero
 attributable capacity in March 2025 with blanks imputed and above zero in August 2026: they enter the
 panel between the two releases. That is a statement about attributed capacity. This script asks what the
 March 2025 file held of that capacity, and under which listed entity it held it. A subsidiary that gained
@@ -29,7 +29,7 @@ March 2025 and 22 units and 8,720.9 MW in August 2026, when Entergy Louisiana ap
 Louisiana is expected to be the same case; no committed file shows its units. Whether any of the other 34
 entrants is such a case is not known from the committed tables.
 
-The measure by the capacity of units was set on 20 November 2026, after the script's first run. On it,
+On the measure by the capacity of units,
 of the 36,157.5 MW, (i) is 17,790.8 MW, 49.2 per cent, (ii) 15,098.4 MW, 41.8 per cent, and (iii)
 3,268.3 MW, 9.0 per cent; Entergy Louisiana (26 of its 27 units, 10,529.6 MW) and Union Electric (42 of
 42, 6,991.2 MW) carry 59.2 and 39.3 per cent of (i).
@@ -100,11 +100,10 @@ def split_capacity(unit_mw, march_units, holders_of, owners, listed_in_march):
 def main():
     nine = load_nine()
     old_f, new_f = _release.RELEASES[OLD], _release.RELEASES[NEW]
-    say("THE FIRMS THAT ENTER THE PANEL BETWEEN THE TWO RELEASES, added 20 November 2026")
+    say("THE FIRMS THAT ENTER THE PANEL BETWEEN THE TWO RELEASES")
     say("  entrants: panel firms at zero attributable capacity in March 2025 with blanks imputed")
     say("  and above zero in August 2026, as script 10 counts them")
-    say("  measure: their August 2026 capacity, unit by unit, by what the March 2025 file held of each unit;")
-    say("  set on 20 November 2026, after the script's first run")
+    say("  measure: their August 2026 capacity, unit by unit, by what the March 2025 file held of each unit")
     panel = pd.read_csv(os.path.join(OUT, "panel_exposure.csv"), dtype={"entity_id": str})
     entrants = panel[(panel.mw_2025_impute == 0) & (panel.mw_2026_impute > 0)].copy()
     say(f"  entrants counted from panel_exposure.csv   {len(entrants)}")

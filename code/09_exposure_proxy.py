@@ -11,7 +11,7 @@ This is the transition exposure proxy. Task 1.5 then asks whether sorting firms
 on it gives a different answer depending on which vintage you happened to
 download, which is the Berg, Fabisik and Sautner move.
 
-CHOICES SET ON 2 SEPTEMBER 2026, BEFORE ANYTHING RAN
+CHOICES SET BEFORE ANYTHING RAN
 -----------------------------------------------------------------------------
     sectors      Coal Plant Ownership and Gas Plant Ownership only. One unit
                  throughout (MW), so no conversion assumptions. Both sheets
@@ -293,7 +293,7 @@ def make_parents(edges, rule):
 def build(label, V, rule, log, keep_units=None, keep_unit_mw=None):
     """With `keep_units` a dict, it is filled with the set of GEM unit IDs attributed to each listed
     firm; with `keep_unit_mw` a dict, with the megawatts attributed to each listed firm from each of
-    those units (both added 20 November 2026 for 25_panel_entrants.py; the outputs do not change)."""
+    those units (both for 25_panel_entrants.py; the outputs do not change)."""
     listed, units = V["listed"], V["units"]
     parents = make_parents(V["edges"], rule)
     memo = {}

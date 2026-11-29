@@ -1,7 +1,7 @@
 """
 EVERY HASH A PROVENANCE RECORD HOLDS, AGAINST ITS FILE
 
-Added 20 November 2026. Each outputs/RUN_PROVENANCE_<script>.json records the SHA-256 of the files the
+Each outputs/RUN_PROVENANCE_<script>.json records the SHA-256 of the files the
 script read. Two of the records hash another record (script 10 hashes script 09's, script 11 hashes
 script 10's), and a record carries its own run time, so a record that hashes another breaks when the
 upstream script runs again and the downstream one does not. This check compares every recorded hash

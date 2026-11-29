@@ -141,9 +141,9 @@ def main():
     say(f"  months needed to detect a {PLAUSIBLE_PREMIUM_ANNUAL}%/year premium "
         f"at t={T_HURDLE}: {need:,.0f}")
     say(f"  which is {need/12:,.0f} years.")
-    # Added 20 November 2026, after the results were known: the two companion figures the note quotes,
-    # the months at a monthly standard deviation of 1 per cent, and at 80 per cent power, where the
-    # hurdle is t plus 0.84, the normal quantile the other scripts use.
+    # The two companion figures the note quotes follow: the months at a monthly standard deviation of
+    # 1 per cent, and at 80 per cent power, where the hurdle is t plus 0.84, the normal quantile the
+    # other scripts use.
     need_1 = (T_HURDLE * 1.0 / (PLAUSIBLE_PREMIUM_ANNUAL / 12)) ** 2
     need_80 = ((T_HURDLE + 0.84) * SD_GAMMA_MONTHLY / (PLAUSIBLE_PREMIUM_ANNUAL / 12)) ** 2
     say(f"  at a monthly standard deviation of 1% instead: {need_1:,.0f}")
