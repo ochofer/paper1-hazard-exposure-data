@@ -10,7 +10,7 @@ research rather than corporate events.
 
 One objection sinks a careless version of that claim. The Ownership Tracker
 began in 2024. A comparison across 2025 and 2026 therefore
-spans a database in build-out, and a referee will say that of course a young
+spans a database in build-out, and a reader will say that of course a young
 dataset mostly adds coverage. That objection is correct and it has to be
 answered with a measurement rather than an argument.
 
@@ -20,7 +20,7 @@ Apparent change splits into three kinds that behave differently:
 
   BUILD-OUT      Records that did not exist before and now do. Coverage growth.
                  DECAYS as the database matures. On its own it is not a finding
-                 and the referee is right to dismiss it.
+                 and a reader is right to dismiss it.
 
   RESTATEMENT    Records present in BOTH releases whose values changed. This is
                  the Berg, Fabisik and Sautner phenomenon from ESG ratings.

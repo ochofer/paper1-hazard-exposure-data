@@ -42,8 +42,8 @@ That is deliberate and it does not damage the test, because the question is not
 "does exposure predict returns". It is "does the SAME procedure give a
 different answer on two releases of the same data". Both arms carry identical
 look-ahead, so the comparison between them is clean even though neither arm is
-a valid return prediction on its own. The note must say this in as many words,
-because a referee will otherwise assume the alpha is being claimed.
+a valid return prediction on its own. The note says this in as many words,
+because a reader would otherwise assume the alpha is being claimed.
 
 KNOWN LIMITATIONS, STATED RATHER THAN HIDDEN
 ----------------------------------------------
