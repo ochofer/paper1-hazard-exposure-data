@@ -5,9 +5,11 @@ Each outputs/RUN_PROVENANCE_<script>.json records the SHA-256 of the files the
 script read. Two of the records hash another record (script 10 hashes script 09's, script 11 hashes
 script 10's), and a record carries its own run time, so a record that hashes another breaks when the
 upstream script runs again and the downstream one does not. This check compares every recorded hash
-with the file as it stands and prints one line per input: OK, MISMATCH, or NOT IN THE REPOSITORY for the
-tracker's releases and the price archive, which are not committed. It exits with status 1 on a
-mismatch, so the check fails where a chain is broken, and tests/test_provenance.py runs it.
+with the file as it stands and prints one line per input: OK, MISMATCH, or NOT IN THE REPOSITORY where no
+file of that name stands under the searched folders, as for the tracker's releases and the price archive
+in a clone that does not hold them. Folder links are followed, so a file that stands behind a link is
+compared like any other. It exits with status 1 on a mismatch, so the check fails where a chain is
+broken, and tests/test_provenance.py runs it.
 
 Run:  python3 code/check_provenance.py   (from the repository root, or from code/)
 """
@@ -34,13 +36,21 @@ def sha256(path):
 
 
 def locate(filename):
-    """The path of a recorded file, by its name, under the folders of SEARCH; None where absent."""
+    """The path of a recorded file, by its name, under the folders of SEARCH; None where absent.
+    Folder links are followed, and each folder is walked once, so a link back up the tree ends there."""
+    seen = set()
     for folder in SEARCH:
         base = os.path.join(ROOT, folder)
         if not os.path.isdir(base):
             continue
-        for dirpath, _dirs, files in os.walk(base):
-            if filename in files:
+        for dirpath, dirs, files in os.walk(base, followlinks=True):
+            st = os.stat(dirpath)
+            if (st.st_dev, st.st_ino) in seen:
+                dirs[:] = []
+                continue
+            seen.add((st.st_dev, st.st_ino))
+            dirs.sort()
+            if filename in files and os.path.isfile(os.path.join(dirpath, filename)):
                 return os.path.join(dirpath, filename)
     return None
 
