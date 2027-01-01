@@ -547,12 +547,9 @@ second so a reader can verify my parsing rather than take it on trust, and so I 
 compare a future rerun against the same input.
 
 **How to read the summary table.** Look at the `mean` row and multiply by roughly 252,
-the number of trading days in a year, to get an annual figure. Over this particular
-window the market earned a substantial excess return while `SMB` and `HML` earned close
-to nothing. That is worth noting rather than glossing over: an alpha measured against
-factors that themselves earned nothing over the sample faces weaker competition than it
-would in a period when those factors performed well. I report the sample-period factor
-premia alongside any alpha for exactly this reason.
+the number of trading days in a year, to get an annual figure. The notebook runs no test
+of these means. I report the sample-period factor premia alongside any alpha, since an
+alpha is measured against them.
 
 The `min` and `max` rows are a useful sanity check. The minimum, about -12 per cent,
 falls on 16 March 2020 and the maximum, about +9.7 per cent, on 9 April 2025; if they
@@ -607,8 +604,8 @@ The Fama-French factors in Panel A are built from **total returns**. So if I com
 price returns for my companies and compare them against total-return factors, every
 company's return is understated by roughly its dividend yield, and that shortfall lands
 in the alpha. My universe is heavy in utilities and pipelines, which yield somewhere
-around 3 to 4% a year. That is larger than most of the effects published in this
-literature. The mistake would not look like a mistake; it would look like a finding.
+around 3 to 4% a year. The mistake would not look like a mistake; it would look like a
+finding.
 
 So I request the dividend-adjusted series, and I refuse to accept a panel that mixes the
 two conventions. Section 4 contains an explicit check for it.
@@ -2392,9 +2389,9 @@ if len(g):
     print(f"median market return over same windows   : {g.mkt_ret.median():+.1%}")
     print(f"MEDIAN GAP                               : {g.gap.median():+.1%}")
     print(f"share underperforming the market          : {(g.gap < 0).mean():.1%}")
-    print("\nThat gap is the survivorship correction. A sample excluding these firms")
-    print("overstates average returns by roughly (delisting rate) x (this gap), before")
-    print("any relationship with hazard exposure is considered.")
+    print("\nNo test covers this median. A sample excluding these firms misstates")
+    print("average returns by roughly (delisting rate) x (this gap), before any")
+    print("relationship with hazard exposure is considered.")
     g.to_csv(RAW / "blocking_test_1_return_gaps.csv", index=False)
     print(f"\nwrote {RAW / 'blocking_test_1_return_gaps.csv'}")
 else:
@@ -2529,23 +2526,17 @@ recent ones, so it is a current snapshot wearing the costume of a historical rec
 rate computed across the full window from it is an artefact and should be discarded
 rather than quoted carefully.
 
-**The direction of the bias may be the opposite of the textbook worry.** Splitting the
-return gap by how heavily each delisted company traded produces a pattern worth reading
-carefully: the smallest companies underperform badly before delisting, while the largest
-ones *outperform*. That makes sense once stated. Small companies delist because they
-fail. Companies the size of those in my universe mostly delist because they are
-**acquired**, and acquisitions are announced at a premium to the market price.
-
-If that holds, excluding delisted companies biases returns *downward* in a large-cap
-sample rather than upward. With a handful of observations in the relevant size band this
-is a direction rather than a magnitude, and the honest statement is that the bias is
-**unmeasured at the sizes that matter**.
+**The split by size gives no direction.** Splitting the return gap by how heavily each
+delisted company traded gives a median and a share underperforming in each band. No test
+covers them or the differences between the bands, and a handful of observations fall in
+the band that resembles the companies studied here, so the honest statement is that the
+bias is **unmeasured at the sizes that matter**.
 
 **The exchange match needed fixing.** The full symbol list endpoint returns symbols
 without an exchange field, so numerator and denominator could not be put on the same
 footing. The screener endpoint carries both exchange and market value, which is better
 anyway, because it allows the comparison population to be matched on size as well as
-venue, and size is what the split above shows to be the variable that matters.
+venue.
 
 ### The right instrument, for the record
 
@@ -2695,8 +2686,8 @@ return regressed on a dollar factor measures the asset plus the exchange rate, a
 exchange rate is not a climate hazard.
 
 So I run the main test on the US subset, where the question does not arise. I run the
-non-US companies separately, and I read the gap between the two as a measurement of how
-much the currency question matters.
+non-US companies separately, as a diagnostic: no test compares their beta with the US
+one.
 
 ### A note on the standard errors
 
@@ -2826,13 +2817,10 @@ if res:
         print("which is the minimum standard, not evidence the research design is sound.")
 
     if len(res) > 1:
-        gap = res[1]["beta_mkt"] - res[0]["beta_mkt"]
-        print(f"\nUS market beta {res[0]['beta_mkt']:.3f} vs non-US {res[1]['beta_mkt']:.3f}"
-              f"  (difference {gap:+.3f})")
-        print("Part of that difference is genuine, since European equities do not move")
-        print("one for one with the US market. Part is unconverted currency. Those two")
-        print("cannot be separated without converting, which is why the headline test")
-        print("runs on the US subset and the non-US line is diagnostic only.")
+        print(f"\nUS market beta {res[0]['beta_mkt']:.3f}, non-US {res[1]['beta_mkt']:.3f}")
+        print("No test compares the two, and the non-US returns are in unconverted")
+        print("currencies, so the headline test runs on the US subset and the non-US")
+        print("line is diagnostic only.")
 
     pd.DataFrame(res).to_csv(RAW / "blocking_test_2_ff3.csv", index=False)
     print(f"\nwrote {RAW / 'blocking_test_2_ff3.csv'}")
@@ -2880,8 +2868,8 @@ cells.append(md(r"""
 ### 6b. Where does the alpha come from?
 
 The test passes on every formal criterion, and then hands me something I have to explain:
-a statistically significant positive alpha on a portfolio with no obvious reason to have
-one.
+an alpha, whose Newey-West t-statistic the cell above prints, on a portfolio with no
+obvious reason to have one.
 
 That number is roughly the size of the effect I might plausibly report. If it is an
 artefact, my headline result inherits it and I would have no way to tell the two apart.
@@ -3012,15 +3000,17 @@ if len(r6):
     vw_m = r6[(r6.weight == "VW") & (r6.freq == "M")]
     if len(ew_d) and len(vw_m):
         a1, a2 = float(ew_d.alpha_pct_yr.iloc[0]), float(vw_m.alpha_pct_yr.iloc[0])
-        print(f"\nEW daily alpha {a1:+.2f}%/yr  ->  VW monthly alpha {a2:+.2f}%/yr")
-        print(f"the mechanical part is about {a1 - a2:+.2f} percentage points")
+        print(f"\nEW daily alpha {a1:+.2f}%/yr, VW monthly alpha {a2:+.2f}%/yr; no test compares the two")
         if abs(a2) < 2 or abs(float(vw_m.t_alpha.iloc[0])) < 2:
-            print("\nThe alpha does not survive value weighting and monthly compounding.")
-            print("It was microstructure, not a sector effect. USE VALUE-WEIGHTED")
-            print("MONTHLY RETURNS for the headline result, and say so in the methods.")
+            print("\nUnder value weighting and monthly compounding the alpha is under 2 per")
+            print("cent a year or not statistically significant at about the 5 per cent")
+            print("level (|t| below 2). USE VALUE-WEIGHTED MONTHLY RETURNS for the headline")
+            print("result, and say so in the methods.")
         else:
-            print("\nThe alpha survives all four specifications. That makes it worth")
-            print("investigating rather than dismissing: add profitability, investment")
+            print("\nUnder value weighting and monthly compounding the alpha is at least 2")
+            print("per cent a year and statistically significant at about the 5 per cent")
+            print("level (|t| of 2 or more). That makes it worth investigating rather than")
+            print("dismissing: add profitability, investment")
             print("and momentum before concluding anything, since FF3 leaves real")
             print("structure in the residual for utilities and energy.")
     r6.to_csv(RAW / "blocking_test_2_weighting.csv", index=False)
@@ -3028,17 +3018,14 @@ if len(r6):
 '''))
 
 cells.append(md(r"""
-### 6c. Not microstructure, and not missing factors. So what?
+### 6c. Microstructure, missing factors, and what follows
 
-The alpha stays between 2.8 and 3.9 per cent a year across the four combinations of
-weighting and return frequency (3.67, 2.83, 3.93 and 3.49), positive in all four, so the
-rebalancing bias does not account for it. Next I rule out missing factors, and I have a specific reason to
+Across the four combinations of weighting and return frequency the alpha is 3.67, 2.83,
+3.93 and 3.49 per cent a year; the cell above prints each one's t-statistic, and no test
+compares the four. Next I rule out missing factors, and I have a specific reason to
 expect that one to matter.
 
-The portfolio loads positively on the value factor, and the value premium was negative
-through most of the 2010s. So a three-factor model *predicts* low returns for this
-portfolio, and anything it actually earned above that prediction is recorded as alpha.
-These are also profitable, capital-intensive companies, which is precisely what the
+These are profitable, capital-intensive companies, which is precisely what the
 profitability and investment factors exist to price. Both are free downloads from the
 same library as Panel A.
 
@@ -3056,8 +3043,7 @@ as a climate risk premium with a convincing t-statistic.
 
 I would rather know that before running the sort than after.
 
-Subperiods carry few observations relative to the number of factors, so the alphas
-should be read as indicative magnitudes and the t-statistics as weak evidence.
+The two later subperiods carry 36 monthly observations each, against six factors.
 """))
 
 cells.append(code(r'''
@@ -3132,15 +3118,17 @@ display(cmp_df.round(3))
 
 if len(cmp_df) == 2:
     a3, a5 = cmp_df.alpha_pct_yr.iloc[0], cmp_df.alpha_pct_yr.iloc[1]
-    t5 = cmp_df.t_alpha.iloc[1]
-    print(f"\nFF3 alpha {a3:+.2f}%/yr  ->  richer model {a5:+.2f}%/yr  (t = {t5:.2f})")
+    t3, t5 = cmp_df.t_alpha.iloc[0], cmp_df.t_alpha.iloc[1]
+    print(f"\nFF3 alpha {a3:+.2f}%/yr (t = {t3:.2f}), richer model {a5:+.2f}%/yr "
+          f"(t = {t5:.2f}); no test compares the two")
     if abs(t5) < 2:
-        print("The alpha is absorbed once profitability, investment and momentum are")
-        print("priced. FF3 was simply the wrong model for this sector. USE THE RICHER")
-        print("MODEL for the headline result and report the FF3 version as a robustness")
-        print("check, not the other way round.")
+        print("Once profitability, investment and momentum are priced, the alpha is not")
+        print("statistically significant at about the 5 per cent level (|t| below 2).")
+        print("USE THE RICHER MODEL for the headline result and report the FF3 version")
+        print("as a robustness check, not the other way round.")
     else:
-        print("The alpha survives the richer model too. At that point it is either a")
+        print("Under the richer model the alpha is statistically significant at about")
+        print("the 5 per cent level (|t| of 2 or more). At that point it is either a")
         print("real sector effect or survivorship, and the subperiod split below is")
         print("the cheapest way to tell those apart.")
 '''))
@@ -3169,33 +3157,23 @@ if len(s_df):
     display(s_df[["period", "obs", "alpha_pct_yr", "t_alpha", "R2"]].round(3))
     if len(s_df) < len(PERIODS):
         print(f"NOTE: only {len(s_df)} of {len(PERIODS)} subperiods had enough data.")
-    print("Subperiods carry 36 observations against 6 factors, so read the alphas as")
-    print("indicative magnitudes and the t-statistics as weak evidence.")
-    # Read the verdict off the table rather than asserting a hypothesis. The first
-    # version of this text announced the data-centre trade regardless of which period
-    # actually won, and on the real data 2020-2022 won. A diagnostic that narrates a
-    # prior instead of a result is worse than no diagnostic.
-    worst = s_df.loc[s_df.alpha_pct_yr.idxmax()]
+    print("The two later subperiods carry 36 monthly observations each, against six factors.")
     early = s_df[s_df.period.str.startswith("2010")]
-    print(f"\nlargest alpha: {worst['period']} at {worst['alpha_pct_yr']:+.2f}%/yr "
-          f"(t = {worst['t_alpha']:.2f})")
 
     if len(early):
         a0, t0 = float(early.alpha_pct_yr.iloc[0]), float(early.t_alpha.iloc[0])
         flat_early = abs(t0) < 2
         print(f"pre-COVID decade: {a0:+.2f}%/yr (t = {t0:.2f}), "
-              f"{'indistinguishable from zero' if flat_early else 'significant'}")
+              f"{'not statistically significant at about the 5 per cent level' if flat_early else 'statistically significant at about the 5 per cent level'}")
         if flat_early:
-            print("\nOver a normal decade this portfolio has no alpha. The pipeline is")
-            print("not manufacturing a premium. Everything sits after 2020, which is a")
-            print("period effect rather than a defect, and it is dateable:")
+            print("\nIn the pre-COVID decade the alpha is not statistically significant at")
+            print("about the 5 per cent level, and no test compares the subperiods with one")
+            print("another. The two later subperiods are dateable:")
             print("  2020-2022  COVID collapse and recovery, then the 2022 European gas")
             print("             crisis, which handed windfalls to power and energy names")
             print("  2023-2025  data-centre electricity demand repricing the IPPs")
-            print("\nCONSEQUENCE FOR THE PAPER. Two thirds of the return variation in this")
-            print("sample comes from the last third of the window, so ANY cross-sectional")
-            print("sort will be dominated by it. Worse, both episodes are correlated with")
-            print("the sort variable by construction: the 2022 crisis was a shock to")
+            print("\nCONSEQUENCE FOR THE PAPER. Both episodes are correlated with the sort")
+            print("variable by construction: the 2022 crisis was a shock to")
             print("European energy assets, and the data-centre trade is concentrated in")
             print("US independent power producers. A hazard sort can load on either and")
             print("report it as a climate risk premium.")
@@ -3204,8 +3182,9 @@ if len(s_df):
             print("and state that the sample contains one large energy-market regime")
             print("change. Deciding that after seeing the hazard sort is not a decision.")
         else:
-            print("\nThe alpha is present in the pre-COVID decade too, so it is not a")
-            print("one-off episode. Survivorship becomes the leading explanation, and")
+            print("\nThe alpha is statistically significant at about the 5 per cent level in")
+            print("the pre-COVID decade too, so it is not confined to one episode.")
+            print("Survivorship becomes the leading explanation, and")
             print("blocking test 1 cannot currently bound it. Say so plainly.")
     s_df.to_csv(RAW / "blocking_test_2_subperiods.csv", index=False)
     print(f"\nwrote {RAW / 'blocking_test_2_subperiods.csv'}")

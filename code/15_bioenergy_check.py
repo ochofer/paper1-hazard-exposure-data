@@ -4,8 +4,8 @@ TASK 1.5 SUPPLEMENT: DOES THE SCALED ARM SURVIVE THE BIOENERGY COVERAGE CHANGE?
 WHY THIS EXISTS
 ---------------
 Script 13 found that the scaled exposure measure, fossil share of GEM-tracked
-thermal capacity, is far less stable across vintages than raw megawatts on the
-same firms: Spearman 0.81 and 0.85 against 0.97. Its top-quintile overlap has no
+thermal capacity, has rank correlations of 0.81 and 0.85 across vintages, against
+0.97 for raw megawatts on the same firms. Its top-quintile overlap has no
 one figure, because more than a hundred of the panel firms tie at a share of 1
 for about thirty places at the cut (script 13's test 2,
 printed as the bounds the ties allow); raw megawatts tie nowhere at the cut.

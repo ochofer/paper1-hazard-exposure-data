@@ -205,8 +205,10 @@ if not (F["both_units"] == F["u3_fossil_both_imp"]
         and _f(F["ent_top1_pc"]) >= _f(F["ent_top2_pc"]) and _f(F["ent_top1_pc"]) + _f(F["ent_top2_pc"]) <= 100.05
         and _i(F["u2_pos_n"]) == 604 - _i(F["u2_zero576"])):
     sys.exit("BUILD ABORTED: the counts of scripts 10, 15 and 25 do not reconcile")
-# The summary says in words on which side of 0.95 four rank correlations fall; the build stops if one moves.
+# The summary and section 2 say in words on which side of 0.95 six rank correlations fall; the build stops
+# if one moves.
 if not (float(F["u3_zero"]) < 0.95 <= float(F["u3_imp"])
+        and float(F["u2_zero"]) < 0.95 < float(F["u2_imp"])
         and float(F["both_sp_zero"]) < 0.95 < float(F["pos_sp_zero"])
         and float(F["p_sp_zero"]) < float(F["both_sp_zero"]) and float(F["p_sp_imp"]) < float(F["both_sp_imp"])
         and 2 * _i(F["entered"]) > _i(F["one_only"])):
@@ -292,9 +294,11 @@ def _return_figures(fn="vintage_return_spread.csv", lag=6):
 
 
 F.update(_return_figures())
-# The summary and section 6 say in words that the difference is statistically significant at the 5 per cent
-# level, if only just, under the imputed reading and not under the zero reading. The build stops if the
-# verdict or the two ratios move from the figures those words were checked against.
+# The summary and section 6 say in words that the verdict is mixed under both readings, that a Newey-West
+# test of the difference detects none at the 5 per cent level under the zero reading and finds it
+# statistically significant at that level under the imputed reading, and that no spread is statistically
+# significant at that level. The build stops if the verdict or the ratios move from the figures those words
+# were checked against.
 if not (F["rule_v_zero"] == F["rule_v_impute"] == "mixed"
         and 1.96 <= float(F["dt_impute"]) < 2.10 and float(F["dt_zero"]) < 1.96
         and float(F["t_max"]) < 1.96
@@ -328,8 +332,6 @@ F["decay_corr"] = P("decay_curves.txt", r"correlation of build-out share with ga
 # The tests on the eight pairs and on the twelve.
 F["spike_pct"] = P("decay_curves.txt", r"2025-11 to 2025-12: methodology ([\d.]+)% of change")
 F["decay_a"], F["decay_b"] = re.match(r"([\d.]+%) to ([\d.]+%)$", F["decay"]).groups()
-if not float(F["decay_a"][:-1]) > float(F["decay_b"][:-1]):
-    sys.exit("BUILD ABORTED: the build-out share no longer falls, against section 6")
 F["welch_p"] = P("decay_curves.txt", r"Welch t-test, first four pairs against last four: t [-\d.]+, df [\d.]+, p ([\d.]+)")
 F["trend_p"] = P("decay_curves.txt", r"straight trend across the eight pairs: slope [+-][\d.]+ points a pair, t [-\d.]+, p ([\d.]+)")
 F["gap_n"] = P("decay_curves.txt", r"correlation of build-out share with gap length on (\d+) pairs: [+-][\d.]+, p [\d.]+")
@@ -342,8 +344,15 @@ F["V_strict"] = P("release_ladder.txt", r"by the rule, strict V = ([\d.]+)")
 F["V_k"] = P("release_ladder.txt", r"V, strict literal\s+(\d+)/\d+")
 F["R_before"] = P("release_ladder.txt", r"before the correction, V not applied\s+([\d.]+)% \w+")
 F["V_hi"] = P("release_ladder.txt", r"strict V at its 95% upper bound ([\d.]+), the unclear case counted as not real")
+F["V_lo"] = P("release_ladder.txt", r"V, strict literal\s+\d+/\d+ = [\d.]+\s+95% Wilson ([\d.]+) to [\d.]+")
 _up = P("release_ladder.txt", r"the unclear case counted as not real\s+([\d.]+)% (\w+)\s+([\d.]+)% (\w+)")
 F["R_up_v1"], F["verdict_up_v1"], F["R_up_v2"], F["verdict_up_v2"] = _up
+# Sections 1, 2 and 8 say in words that both files clear 25 per cent with V at its point value and that,
+# at the upper end of V's interval, V2 does not; the build stops if a verdict moves.
+if not (float(F["R_rule"]) >= 25 and float(F["R_rule_v2"]) >= 25
+        and F["verdict_up_v1"] == "clears" and F["verdict_up_v2"] == "FAILS"):
+    sys.exit("BUILD ABORTED: a verdict at V's point value or at its upper bound is not what sections 1, 2 "
+             "and 8 say")
 F["V_all_k"] = P("release_ladder.txt", r"counted as real, (\d+) of \d+ = [\d.]+\s+[\d.]+% \w+")
 F["V_all_hi"] = P("release_ladder.txt", r"counted as real, at its 95% upper bound ([\d.]+)\s+[\d.]+%")
 _upr = P("release_ladder.txt", r"counted as real, at its 95% upper bound [\d.]+\s+([\d.]+)% (\w+)\s+([\d.]+)% (\w+)")
@@ -560,14 +569,15 @@ TODAY_WORDS = date.today().strftime("%d %B %Y").lstrip("0")
 # between versions. The current version carries the day of the build, which is
 # the day of the commit that is tagged, so that the version line, the byline and
 # the file's name give one date.
-VERSION = "1.5"
+VERSION = "1.6"
 VERSIONS = {
     "1.0": "9 September 2026",
     "1.1": "15 September 2026",
     "1.2": "2 October 2026",
     "1.3": "20 November 2026",
     "1.4": "24 November 2026",
-    "1.5": TODAY_WORDS,
+    "1.5": "28 November 2026",
+    "1.6": TODAY_WORDS,
 }
 CHANGELOG_LINE = ("Versions: " + "; ".join(f"{k}, {v}" for k, v in sorted(VERSIONS.items()))
                   + ". The repository's history holds every change between versions.")
@@ -747,17 +757,18 @@ them.</p>
 below 0.95, the threshold above which a ranking counts as stable, when a blank share is read as zero, and
 above it when blanks are imputed. Whether the ranking counts as stable therefore depends on a choice the
 analyst makes and nobody documents. On the cross-section, the rank correlation is lower on the firms with
-coal or gas units in either release than on those with units in both, and the gap is the firms with units
-in one release only, most of them entrants, i.e., firms with units in August 2026 and none in March 2025.
+coal or gas units in either release than on those with units in both, and the two sets differ by the firms
+with units in one release only, most of them entrants, i.e., firms with units in August 2026 and none in March 2025.
 Among the firms both releases cover, the rank correlation is below the 0.95 threshold when a blank share is read as zero, and above it
 once the firms whose capacity is zero only because their shares are blank are set aside.</p>
-<p>On the quintile-spread comparison, the two releases' spreads differ by less than one standard error of
-either, but their monthly series do not correlate closely enough for the two to count as the same
-answer, so by the comparison's rule the result is {F['rule_phrase']}. Against the standard error of the
-difference between the two monthly series, which is smaller, the difference is statistically significant at
-the 5 per cent level, if only just, when blanks are imputed, and not when they are read as zero. No
-quintile spread is statistically significant at the 5 per cent level, and the comparison has too little
-power for this to show that there is no return spread.</p>
+<p>On the quintile-spread comparison, the rule of script 11 gives a mixed verdict under both readings of a
+blank share: the difference between the two releases' spreads is under the rule's bound, the larger of
+their two standard errors, and their monthly series do not correlate closely enough for the two to count
+as the same answer. A Newey-West test of the difference between the two monthly series, which the rule
+does not use, detects no difference at the 5 per cent level when blanks are read as zero, and finds the
+difference statistically significant at that level when they are imputed. No quintile spread is
+statistically significant at the 5 per cent level on its Newey-West t-statistic, and the comparison has
+too little power for this to show that there is no return spread.</p>
 <p>The asset-level layer of the database is eighteen months old, so some of these findings are plausibly
 properties of a young dataset and some of how ownership data is built and used; section 5 says which are
 which.</p>
@@ -852,9 +863,10 @@ curves are the shares of build-out, restatement and methodology in each pair, ac
 that enter the quintile-spread comparison. The quintile spread is the monthly return of the fifth of an
 arm's firms with the most attributable capacity less that of the fifth with the least, equal-weighted and
 in local currency. The rule of script
-11 compares the two releases' spreads: robust if they differ by less than one standard error of either and
-their monthly series correlate above 0.95, fragile if they differ by more than one standard error or the
-series correlate below 0.90, and mixed in between.</li>
+11 compares the two releases' spreads: robust if they differ by less than the larger of their two standard
+errors and
+their monthly series correlate above 0.95, fragile if they differ by more than that or the series
+correlate below 0.90, and mixed in between.</li>
 <li><strong>Newey-West standard error and minimum detectable effect.</strong> A Newey-West standard error
 allows for autocorrelation in a monthly series (Newey and West, 1987). The minimum detectable effect is the
 effect at which the expected t-statistic reaches the Harvey, Liu and Zhu (2016) hurdle of 3.0, an effect
@@ -905,7 +917,9 @@ began, and the {F['inw_w']} short ones to events inside the window. Whether the 
 visibility of the transaction cannot be told from them, since every less visible transaction is also one
 from before the first release. Six cases cannot establish a correlation and I claim none.</p>
 <p>For scale, {F['R_rule']} per cent of the vintage difference between these two releases is restatement
-or methodology, by the rule of script 08 (V is {F['V_k']} of {F['n_cases']}, {F['V_strict']}); before the
+or methodology, by the rule of script 08 (V is {F['V_k']} of {F['n_cases']}, {F['V_strict']}, with a 95 per
+cent Wilson interval of {F['V_lo']} to {F['V_hi']}, and at its upper end the figure is {F['R_up_v1']} per
+cent); before the
 adjustment by V, R is {F['R_before']} per cent, against the 25 per cent threshold of script 06. Table 4
 sets out every construction of R.</p>
 <p class="src">Sources: <code>outputs/salience_lag.txt</code>, <code>outputs/event_validation_sample.csv</code>,
@@ -916,8 +930,9 @@ sets out every construction of R.</p>
 <p>Between the raw release and a portfolio sit two choices that nobody documents. The first is the
 vendor's, namely which release you happen to hold; the second is the analyst's, namely what a blank share
 is taken to mean. Neither is recorded anywhere in the data. The second decides whether the capacity
-ranking counts as stable; the first moves R by the rule of script 08 from {F['R_rule']} to
-{F['R_rule_v2']} per cent between V1 and V2, and both clear the 25 per cent threshold (Appendix A).</p>
+ranking counts as stable. Under the first, R by the rule of script 08 is {F['R_rule']} per cent on V1 and
+{F['R_rule_v2']} per cent on V2 with V at its point value, and both clear the 25 per cent threshold there;
+at the upper end of V's 95 per cent Wilson interval the figure on V2 falls below it (Appendix A).</p>
 <p><strong>The analyst's choice decides whether the ranking counts as stable.</strong> The
 {F['u3_n']} firms of the cross-section with coal, gas or bioenergy units in both releases are the
 {F['u3_fossil_both_imp']} with coal or gas units in both and {F['u3_bio_alone']} with bioenergy alone in
@@ -933,9 +948,9 @@ correlation therefore lands on opposite sides of the threshold depending only on
 <tr><td>{F['bio_n']} firms worldwide with bioenergy in both releases</td><td class="n">{F['bio_raw_zero']}</td><td class="n">{F['bio_raw_imp']}</td></tr>
 <tr class="rule"><td>the 0.95 threshold of script 13</td><td class="n">0.95</td><td class="n">0.95</td></tr>
 </table>
-<p><strong>The flip on the 604 firms worldwide.</strong> It reproduces there, at {F['u2_zero']} and
-{F['u2_imp']}, on either side of the 0.95 threshold as on the {F['u3_n']} firms of the cross-section, and
-in the same direction. Without the firms at zero in March 2025 under the zero reading, {F['u2_zero576']}
+<p><strong>The flip on the 604 firms worldwide.</strong> It reproduces there: {F['u2_zero']} under the
+zero reading and {F['u2_imp']} under the imputed reading, the first below the 0.95 threshold and the second
+above it, as on the {F['u3_n']} firms of the cross-section. Without the firms at zero in March 2025 under the zero reading, {F['u2_zero576']}
 of the 604 and {F['both_blank_zero']} of the {F['both_units']} firms of the cross-section with coal or gas
 units in both releases, both readings clear the threshold on both sets of firms: {F['u2_pos_zero']} and
 {F['u2_pos_imp']} on the {F['u2_pos_n']}, {F['pos_sp_zero']} and {F['pos_sp_imp']} on the
@@ -947,14 +962,13 @@ worldwide and the {F['u3_n']} firms of the cross-section; the three sets of firm
 zero, because every path from them to a unit crosses a blank share and a blank read as zero is nothing;
 under the imputed reading none do. The reading therefore decides whether a firm registers as having any
 capacity at all, which is a membership decision rather than a measurement one.</p>
-<p>The same choice roughly halves measured growth: on the 604 firms present in both releases,
-attributable capacity grows {F['growth_zero']}% under the zero reading and {F['growth_imp']}% under the
+<p>Under the same choice, on the 604 firms present in both releases, attributable capacity grows {F['growth_zero']}% under the zero reading and {F['growth_imp']}% under the
 imputed reading. The reading matters this much because of the distribution of blanks itself: March 2025
 carries {F['blank_mar']} blank shares, {F['blank_pct']}% of its edges, while August 2026 carries none,
 because the vendor filled them in between releases.</p>
 <h3>Fossil share and the control of script 15</h3>
-<p>Ranked by fossil share, firms looked far less stable across releases than ranked by attributable
-capacity: the rank correlations are {F['fs_zero']} and {F['fs_imp']} against the same 0.95 threshold, on
+<p>Ranked by fossil share, the rank correlations are {F['fs_zero']} and {F['fs_imp']} against the same
+0.95 threshold, on
 the {F['fs_n_zero']} and {F['fs_n_imp']} firms of the cross-section with a share in both releases. The
 top-quintile overlap of fossil share has no single figure, because many firms tie at a share of exactly 1.
 Under the zero reading, {F['fs_tied_mar_zero']} of the {F['fs_n_zero']} tie at 1 for the {F['fs_k_zero']}
@@ -969,8 +983,9 @@ either release. On the {F['bio34_n']} of them in the cross-section it is {F['bio
 {F['bio34_imp']}. With the firms chosen under the imputed reading instead, {F['bio_imp_n']} worldwide, it
 is {F['bio_imp_fs']}, against {F['bio_imp_raw']} for attributable capacity on the same firms, so the
 fossil-share ranking clears the 0.95 threshold under either choice of the firms. <strong>These figures
-indicate that the instability arises mostly from the denominator's own coverage moving between releases
-rather than from anything about the firms</strong>, and the fossil-share result accordingly stands as a
+are consistent with the instability arising from the denominator's own coverage moving between releases
+rather than from anything about the firms</strong>, since on the firms whose denominator exists in both
+releases the ranking clears the 0.95 threshold, and the fossil-share result accordingly stands as a
 coverage finding and not as a measurement one.</p>
 <p class="src">Sources: <code>outputs/bioenergy_check.txt</code>, <code>outputs/scaling_second_column.txt</code>,
 <code>outputs/exposure_proxy_summary.txt</code></p>
@@ -1093,16 +1108,17 @@ spread.</strong> Each release gives one arm, the firms with attributable capacit
 release and a price series ({F['arm_25z']} firms in the March 2025 arm under the zero reading and
 {F['arm_25i']} under the imputed reading, and {F['arm_26']} in the August 2026 arm). I compute each arm's
 quintile spread, equal-weighted, in local currency, monthly from {F['ret_first']} to December 2025, and the
-rule of script 11 asks whether the two releases give the same answer. The two spreads differ by
-{F['rule_d_zero']} and {F['rule_d_impute']} times the larger of their two standard errors under the zero
-and the imputed reading, the rule's measure and not the standard error of their difference, and the two
-monthly series correlate at {F['rule_c_zero']} and {F['rule_c_impute']}, so the verdict is
-{F['rule_phrase']}. The Newey-West standard error of the difference of the two series, which is not part
-of the rule's verdict, is {F['dse_zero']}% and {F['dse_impute']}% a year, and the t-statistics of the
-difference {F['dt_zero']} and {F['dt_impute']}. Under the imputed reading the difference is statistically
-significant at the 5 per cent level on the standard error of the difference, if only just, and under the
-zero reading it is not. Each arm's quintile spread has a t-statistic of at most {F['t_max']}, with
-Newey-West standard errors of {F['se_lo']}% to {F['se_hi']}% a year. The minimum detectable effect at the
+rule of script 11 asks whether the two releases give the same answer. The rule's two measures are the
+difference between the two spreads in units of the larger of their two standard errors,
+{F['rule_d_zero']} under the zero reading and {F['rule_d_impute']} under the imputed reading, and the
+correlation of the two monthly series, {F['rule_c_zero']} and {F['rule_c_impute']}, so its verdict is
+{F['rule_phrase']}. On a Newey-West test of the difference of the two monthly series, which is not part of
+the rule's verdict, no difference is detected at the 5 per cent level under the zero reading (t-statistic
+{F['dt_zero']}, standard error {F['dse_zero']}% a year), and under the imputed reading the difference is
+statistically significant at that level (t-statistic {F['dt_impute']}, standard error {F['dse_impute']}% a
+year). No arm's quintile spread is statistically significant at the 5 per cent level: each has a
+t-statistic of at most {F['t_max']}, with Newey-West standard errors of {F['se_lo']}% to {F['se_hi']}% a
+year. The minimum detectable effect at the
 Harvey, Liu and Zhu hurdle of 3.0 is {F['mde_lo']}% to {F['mde_hi']}% a year across the arms, an effect
 detected half the time, and at a power of 80 per cent it is {F['mde80_lo']}% to {F['mde80_hi']}%. The
 comparison therefore has too little power to detect a spread smaller than that. I set the planned return
@@ -1127,9 +1143,10 @@ differ, stratified in proportion across its three subtypes ({F['st_removed']} ed
 few to report by subtype.</p>
 <p><strong>Decay.</strong> On the pairs one month apart, without the November to December 2025 pair, in
 which the vendor's introduction of its imputation rule is {F['spike_pct']}% of the change, n = 8, the
-build-out share falls from {F['decay_a']} in the first four pairs to {F['decay_b']} in the last four. That
-decline is not statistically significant at the 5 per cent level, on a Welch t-test of the first four pairs
-against the last four (p {F['welch_p']}) or on a straight trend (p {F['trend_p']}). The correlation of +{F['decay_corr']} between
+build-out share is {F['decay_a']} in the first four pairs and {F['decay_b']} in the last four. A Welch
+t-test of the first four pairs against the last four detects no difference at the 5 per cent level (p
+{F['welch_p']}), and the slope of a straight trend across the eight is not statistically significant at
+that level (p {F['trend_p']}). The correlation of +{F['decay_corr']} between
 build-out share and the number of months between the two releases of a pair, on {F['gap_n']} pairs, the
 thirteen without March to May 2026, on which the two releases are identical in the ownership layer, is not
 statistically significant at the 5 per cent level either (p {F['gap_p']}).</p>
@@ -1171,7 +1188,7 @@ carried them. I classified the edges that appear by rule and did not verify them
 built on the measure, the rank correlation between the two releases is {F['p_sp_zero']} under the zero
 reading and {F['p_sp_imp']} under the imputed reading on the {F['panel_eff']} firms of the coal and gas
 set, and {F['both_sp_zero']} and {F['both_sp_imp']} on the {F['both_units']} firms with coal or gas units
-in both releases. The gap between the two sets is the {F['one_only']} firms present in one release only,
+in both releases. The two sets differ by the {F['one_only']} firms present in one release only,
 {F['entered']} of them entrants.</p>
 <p>The limits that bear on that claim are set out in section 6. The one that bounds it most is that I drew
 nineteen cases once from one bucket, in proportion across its three subtypes, so how the verdicts divide
@@ -1185,8 +1202,9 @@ the restatement bucket had, in {F['n_noevent']} of the {F['n_cases']} cases samp
 behind it. Where it records an event, it can do so years late, and in the six cases dated the
 {F['pre_w']} longest delays belong to transactions that predate the first release the layer had. And an
 undocumented choice, the analyst's reading of a blank share, decides whether the capacity ranking counts
-as stable; by the rule of script 08 both V1 and V2 clear the 25 per cent threshold, at {F['R_rule']} and
-{F['R_rule_v2']} per cent.</p>
+as stable; by the rule of script 08, with V at its point value, both V1 and V2 clear the 25 per cent
+threshold, at {F['R_rule']} and {F['R_rule_v2']} per cent, and at the upper end of V's 95 per cent Wilson
+interval the figure on V2 does not (Appendix A).</p>
 
 <div class="appendix">
 <h2>Appendix A. Two files called August 2026</h2>
@@ -1380,14 +1398,16 @@ Generated from the output files by <code>code/19_build_note.py</code>.
 </div></body></html>
 """
 
-# The sentence on the difference over its standard error, in the summary and in section 6, as the guard
-# above checks it against the figures.
+# The sentences on the Newey-West test of the difference, in the summary and in section 6, as the guard
+# above checks them against the figures.
 _flat = re.sub(r"\s+", " ", HTML)
-if not ("statistically significant at the 5 per cent level, if only just, when blanks are imputed, and not "
-        "when they are read as zero" in _flat and "the difference is statistically significant at the 5 per cent "
-        "level on the standard error of the difference, if only just, and under the zero reading it is not" in _flat):
-    sys.exit("BUILD ABORTED: the sentence on the difference over its standard error is missing from the summary "
-             "or from section 6")
+if not ("detects no difference at the 5 per cent level when blanks are read as zero, and finds the difference "
+        "statistically significant at that level when they are imputed" in _flat
+        and "no difference is detected at the 5 per cent level under the zero reading (t-statistic" in _flat
+        and "under the imputed reading the difference is statistically significant at that level (t-statistic"
+        in _flat):
+    sys.exit("BUILD ABORTED: a sentence on the test of the difference is missing from the summary or from "
+             "section 6")
 path = os.path.join(DEST, f"Measurement_Note_draft_{TODAY}.html")
 with open(path, "w", encoding="utf-8") as fh:
     fh.write(HTML)
