@@ -409,22 +409,8 @@ def main():
             f"second half {h2['method_pct'].mean():.1f}%")
         say()
         say()
-        if h2["build_pct_blind"].mean() < h1["build_pct_blind"].mean():
-            say("  Build-out share is lower in the second half than in the first, the direction")
-            say("  expected; whether the decline is shown is the tests' question below.")
-        else:
-            say("  Build-out share did NOT decline. Report this plainly. Eighteen")
-            say("  months may be too short a window, which is a limitation and")
-            say("  not a contradiction.")
-        # The pre-commitment was "flat OR rising", so a rise is a confirmation
-        # rather than a surprise.
-        delta = h2["restate_pct_blind"].mean() - h1["restate_pct_blind"].mean()
-        if delta >= -5:
-            say(f"  Restatement share is flat or rising ({delta:+.1f} points), "
-                "the direction expected.")
-        else:
-            say(f"  Restatement share FELL by {-delta:.1f} points, against the "
-                "prediction. Investigate before writing.")
+        say("  The halves above are not tested. The prediction's build-out test is on the")
+        say("  eight one-month pairs below, and no test covers the restatement share.")
 
         # SENSITIVITY. Even flag-blind, one pair dominates. November to December
         # 2025 is 96.4% unattributable under the blind rule, because that is
